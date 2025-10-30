@@ -1,0 +1,419 @@
+<div class="md:p-2">
+    <h2 class="text-lg font-semibold text-body-dark">Scheduling</h2>
+</div>
+<div class="bg-white rounded-lg shadow-sm">
+    <div class="p-4 md:p-6">
+        <!-- Date Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6">
+            <!-- Start Date -->
+            <div>
+                <label
+                    for="startDate"
+                    class="block text-sm font-medium text-body-dark mb-2"
+                    >Start date</label
+                >
+                <div class="relative">
+                    <input
+                        type="date"
+                        id="startDate"
+                        [(ngModel)]="startDate"
+                        placeholder="Type or select a date"
+                        (change)="onStartDateChange()"
+                        class="w-full px-3 py-2 border border-ui-light text-light-muted rounded-md focus:ring-2 bg-inner-modal focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400 text-sm"
+                    />
+                    <div
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-light-muted"
+                    >
+                        <svg
+                            class="w-5 h-5 text-light-muted"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            ></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- End Date -->
+            <div>
+                <label
+                    for="endDate"
+                    class="block text-sm font-medium text-body-dark mb-2"
+                    >End date</label
+                >
+                <div class="relative">
+                    <input
+                        type="date"
+                        id="endDate"
+                        [(ngModel)]="endDate"
+                        placeholder="Type or select a date"
+                        (change)="onEndDateChange()"
+                        class="w-full px-3 py-2 border border-ui-light text-light-muted rounded-md bg-inner-modal focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400 text-sm"
+                    />
+                    <div
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"
+                    >
+                        <svg
+                            class="w-5 h-5 text-light-muted"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            ></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Repeat Task and Select Day Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6">
+            <!-- Repeat Task -->
+            <!-- Repeat Task Every -->
+            <div class="w-full">
+                <label class="block text-sm font-medium text-body-dark mb-2"
+                    >Repeat task every</label
+                >
+                <div class="flex gap-2">
+                    <!-- Number input -->
+                    <input
+                        type="number"
+                        [(ngModel)]="repeatNumber"
+                        min="1"
+                        placeholder="Type a number"
+                        (ngModelChange)="onRepeatNumberChange()"
+                        class="w-1/2 px-3 py-2 border border-ui-light text-light-muted rounded-md bg-inner-modal focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400 text-sm"
+                    />
+
+                    <!-- Custom dropdown -->
+                    <div class="w-1/2 relative repeat-dropdown">
+                        <button
+                            type="button"
+                            (click)="toggleRepeatDropdown()"
+                            class="w-full px-3 py-2 border border-ui-light bg-inner-modal text-light-muted rounded-md text-light-muted focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm text-left flex justify-between items-center"
+                        >
+                            {{ getRepeatLabel() || 'Select period' }}
+                            <svg
+                                class="w-4 h-4 text-gray-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 9l-7 7-7-7"
+                                />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown list -->
+                        <div
+                            *ngIf="isRepeatDropdownOpen"
+                            class="absolute z-10 mt-1 w-full bg-inner-modal border border-ui-light rounded-md shadow-lg max-h-60 overflow-auto"
+                        >
+                            <div class="p-2">
+                                <div
+                                    *ngFor="let period of periods"
+                                    class="p-2 hover:bg-gray-100 rounded cursor-pointer text-sm text-light-muted"
+                                    (click)="selectRepeatPeriod(period.value)"
+                                >
+                                    {{ period.label }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Select Day -->
+            <div class="relative days-dropdown">
+                <label
+                    for="selectDay"
+                    class="block text-sm font-medium text-body-dark mb-2"
+                    >Select day</label
+                >
+                <div class="relative">
+                    <button
+                        type="button"
+                        (click)="toggleDaysDropdown()"
+                        class="w-full px-3 py-2 border border-ui-light rounded-md bg-inner-modal focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm bg-white text-left flex items-center justify-between"
+                    >
+                        <div
+                            *ngIf="selectedDays.length > 0"
+                            class="mt-3 flex flex-wrap gap-2"
+                        >
+                            <div
+                                *ngFor="let dayValue of selectedDays"
+                                class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100 border border-ui-light"
+                            >
+                                <span class="text-light-muted">{{
+                                    getDayLabel(dayValue)
+                                }}</span>
+                                <button
+                                    type="button"
+                                    (click)="removeDayFromSelection(dayValue)"
+                                    class="ml-2 text-light-muted bg-inner-modal hover:text-gray-600 focus:outline-none"
+                                >
+                                    <svg
+                                        class="w-3 h-3"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M6 18L18 6M6 6l12 12"
+                                        ></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <span
+                            *ngIf="selectedDays.length === 0"
+                            class="text-gray-400"
+                            >Select days</span
+                        >
+
+                        <svg
+                            class="w-4 h-4 text-light-muted transform transition-transform"
+                            [class.rotate-180]="isDaysDropdownOpen"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            ></path>
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div
+                        *ngIf="isDaysDropdownOpen"
+                        class="absolute z-10 mt-1 w-full bg-white border border-ui-light rounded-md shadow-lg max-h-60 overflow-auto"
+                    >
+                        <div class="p-2">
+                            <div
+                                *ngFor="let day of days"
+                                class="flex items-center p-2 hover:bg-gray-50 rounded-md cursor-pointer"
+                                (click)="toggleDaySelection(day.value)"
+                            >
+                                <input
+                                    type="checkbox"
+                                    [checked]="isDaySelected(day.value)"
+                                    [id]="day.value"
+                                    class="w-4 h-4 text-blue-600 border-ui-light bg-inner-modal rounded focus:ring-blue-500 focus:ring-2 mr-3"
+                                    (click)="$event.stopPropagation()"
+                                />
+                                <label
+                                    [for]="day.value"
+                                    class="text-sm text-light-muted cursor-pointer flex-1"
+                                    >{{ day.label }}</label
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Days Chips -->
+                <!-- <div *ngIf="selectedDays.length > 0" class="mt-3 flex flex-wrap gap-2">
+            <div *ngFor="let dayValue of selectedDays" class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100 border border-ui-light">
+              <span class="text-light-muted">{{ getDayLabel(dayValue) }}</span>
+              <button
+                type="button"
+                (click)="removeDayFromSelection(dayValue)"
+                class="ml-2 text-light-muted bg-inner-modal hover:text-gray-600 focus:outline-none"
+              >
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div> -->
+            </div>
+        </div>
+
+        <!-- Checkbox Row -->
+        <div class="mb-6">
+            <label class="flex items-center cursor-pointer">
+                <input
+                    type="checkbox"
+                    [(ngModel)]="doTaskOnce"
+                    (change)="onDoTaskOnceChange()"
+                    class="w-4 h-4 text-blue-600 border-ui-light rounded focus:ring-blue-500 focus:ring-2"
+                />
+                <span class="ml-2 text-sm text-light-muted">Do task once</span>
+            </label>
+        </div>
+
+        <!-- Time Selection and Task Completion Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+            <!-- Select Time -->
+            <div class="w-full">
+                <label class="block text-sm font-medium text-body-dark mb-2"
+                    >Select time in days</label
+                >
+                <div class="flex gap-2 items-center w-full">
+                    <!-- Hours -->
+                    <select
+                        [(ngModel)]="timeHours"
+                        class="flex-1 px-3 py-2 border border-ui-light bg-inner-modal text-light-muted rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm appearance-none bg-white text-center"
+                    >
+                        <option *ngFor="let hour of hours" [value]="hour">
+                            {{ hour }}
+                        </option>
+                    </select>
+
+                    <!-- Colon separator -->
+                    <span class="text-light-muted text-sm">:</span>
+
+                    <!-- Minutes -->
+                    <select
+                        [(ngModel)]="timeMinutes"
+                        class="flex-1 px-3 py-2 border border-ui-light rounded-md bg-inner-modal text-light-muted focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm appearance-none bg-white text-center"
+                    >
+                        <option *ngFor="let minute of minutes" [value]="minute">
+                            {{ minute }}
+                        </option>
+                    </select>
+
+                    <!-- AM/PM -->
+                    <select
+                        [(ngModel)]="timeAmPm"
+                        class="flex-1 px-3 py-2 border border-ui-light rounded-md bg-inner-modal text-light-muted focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm appearance-none bg-white text-center"
+                    >
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+
+                    <!-- Add Time Button -->
+                    <button
+                        (click)="addTime()"
+                        class="ml-2 bg-ui-primary hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center justify-center"
+                    >
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 4v16m8-8H4"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <div
+                    *ngFor="let t of addedTimes; let i = index"
+                    class="mt-3 flex items-center gap-2 text-sm text-gray-700 font-medium"
+                >
+                    <div
+                        class="flex items-center gap-1 bg-gray-100 border border-ui-light px-3 py-1 rounded-md text-body-dark tracking-wide"
+                    >
+                        {{ t.hours }} : {{ t.minutes }} {{ t.ampm }}
+                    </div>
+
+                    <!-- Remove Button -->
+                    <button
+                        (click)="removeTime(i)"
+                        class="text-gray-500 hover:text-red-500"
+                    >
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task Completion Period -->
+            <div class="w-full">
+                <label class="block text-sm font-medium text-body-dark mb-2"
+                    >Task Completion Period</label
+                >
+                <div class="flex gap-2">
+                    <!-- Number input -->
+                    <input
+                        type="number"
+                        [(ngModel)]="repeatNumber"
+                        min="1"
+                        placeholder="Type a number"
+                        (ngModelChange)="onCompletionNumberChange()"
+                        class="w-1/2 px-3 py-2 border border-ui-light text-light-muted rounded-md bg-inner-modal focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400 text-sm"
+                    />
+
+                    <!-- Custom dropdown -->
+                    <div class="w-1/2 relative task-comp-dropdown">
+                        <button
+                            type="button"
+                            (click)="toggleTaskCompDropdown()"
+                            class="w-full px-3 py-2 border border-ui-light bg-inner-modal text-light-muted rounded-md text-light-muted focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm text-left flex justify-between items-center"
+                        >
+                            {{ getTaskCompLabel() || 'Select period' }}
+                            <svg
+                                class="w-4 h-4 text-gray-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 9l-7 7-7-7"
+                                />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown list -->
+                        <div
+                            *ngIf="isTaskCompDropdownOpen"
+                            class="absolute z-10 mt-1 w-full bg-inner-modal border border-ui-light rounded-md shadow-lg max-h-60 overflow-auto"
+                        >
+                            <div class="p-2">
+                                <div
+                                    *ngFor="let period of periods"
+                                    class="p-2 hover:bg-gray-100 rounded cursor-pointer text-sm text-light-muted"
+                                    (click)="selectTaskCompPeriod(period.value)"
+                                >
+                                    {{ period.label }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

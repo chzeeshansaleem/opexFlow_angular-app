@@ -1,0 +1,30 @@
+<div class="flex flex-col gap-2" *ngIf="isRichTextField(field)">
+    <!-- Description Textarea (shown when addDescription is true) -->
+    <textarea
+        *ngIf="field.addDescription"
+        [(ngModel)]="field.description"
+        placeholder="Enter description here..."
+        class="w-full text-[10px] px-3 py-2 h-[60px] border border-gray-300 rounded-md focus:outline-none text-link-muted resize-none"
+        (ngModelChange)="onFieldChange()"
+    ></textarea>
+
+    <!-- Rich Text Editor Area -->
+    <div class="border border-gray-300 rounded-md bg-white rich-text-editor">
+        <!-- Rich Text Content Area using ngx-editor -->
+        <div class="NgxEditor__Wrapper">
+            <ngx-editor-menu
+                [editor]="editor"
+                [toolbar]="toolbar"
+                [colorPresets]="colorPresets"
+            ></ngx-editor-menu>
+            <ngx-editor
+                [editor]="editor"
+                [ngModel]="html"
+                (ngModelChange)="onContentChange()"
+                (selectionChange)="onSelectionChange()"
+                [placeholder]="field.suggestiveText || 'Start typing here...'"
+                class="min-h-[120px] text-sm text-gray-800 leading-relaxed"
+            ></ngx-editor>
+        </div>
+    </div>
+</div>

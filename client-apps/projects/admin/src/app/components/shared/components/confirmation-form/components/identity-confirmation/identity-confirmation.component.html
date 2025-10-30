@@ -1,0 +1,20 @@
+<div class="md:p-2">
+    <h2 class="text-lg font-semibold text-body-dark">Identity Confirmation</h2>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm mb-6">
+    <div class="p-4 md:p-6">
+        <label class="flex items-center cursor-pointer">
+            <input
+                type="checkbox"
+                [(ngModel)]="requestIdentityConfirmation"
+                (ngModelChange)="onValueChange($event)"
+                class="w-4 h-4 text-ui-primary border-ui-light rounded focus:outline-none"
+            />
+            <span class="ml-2 text-sm text-light-muted">
+                Request identity confirmation and signature after completion of
+                this task
+            </span>
+        </label>
+    </div>
+</div>

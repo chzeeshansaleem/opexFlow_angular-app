@@ -1,0 +1,33 @@
+/* Automatic Scoring Field Styles */
+.automatic-scoring-field {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.drag-handle {
+    cursor: move;
+    color: #9ca3af;
+}
+
+.drag-handle:hover {
+    color: #6b7280;
+}
+
+.add-button {
+    cursor: pointer;
+}
+
+.score-range-container {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.form-field-compact {
+    margin-bottom: 0;
+}
+
+.form-field-compact .mat-form-field-wrapper {
+    padding-bottom: 0;
+}

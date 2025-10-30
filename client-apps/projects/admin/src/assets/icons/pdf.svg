@@ -1,0 +1,8 @@
+<svg width="64" height="80" viewBox="0 0 64 80" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="80" rx="8" fill="#E60023"/>
+  <polygon points="64,24 40,0 64,0" fill="#F26F7E"/>
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+        fill="white" font-size="20" font-family="Arial, sans-serif" font-weight="bold">
+    PDF
+  </text>
+</svg>

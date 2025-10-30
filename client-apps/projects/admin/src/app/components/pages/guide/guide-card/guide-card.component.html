@@ -1,0 +1,29 @@
+<div
+    class="border border-ui-grey rounded-lg shadow-sm w-64 bg-white flex flex-col overflow-hidden"
+>
+    <div class="flex-grow flex justify-center items-center bg-gray-100 h-40">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-10 w-10 text-gray-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 4H7a2 2 0 01-2-2V6a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z"
+            />
+        </svg>
+    </div>
+    <div class="border-t border-ui-grey px-4 py-2 bg-white">
+        <span class="text-base text-black truncate">{{ title }}</span>
+        <p
+            class="text-xs hover:underline cursor-pointer truncate text-ui-primary"
+        >
+            {{ subtitle }}
+        </p>
+        <p class="text-link-muted text-sm mt-1">{{ date }}</p>
+    </div>
+</div>

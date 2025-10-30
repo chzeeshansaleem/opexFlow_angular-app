@@ -1,0 +1,103 @@
+<h3 [ngClass]="titleClass">{{ title }}</h3>
+<div
+    class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 max-w-3xl mx-auto mb-6"
+>
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex justify-center items-center py-4">
+        <div
+            class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"
+        ></div>
+        <span class="ml-2 text-gray-600 text-sm">Loading collaborators...</span>
+    </div>
+
+    <!-- Content when not loading -->
+    <div *ngIf="!loading">
+        <!-- Collaborator chips -->
+        <div class="flex flex-wrap gap-3 mb-4">
+            <div
+                *ngFor="let collab of collaborators; let i = index"
+                class="flex items-center px-3 py-2 bg-white rounded-full border border-gray-300"
+            >
+                <div class="flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium text-white"
+                        [ngStyle]="{ 'background-color': collab.color }"
+                    >
+                        {{ collab.initials }}
+                    </div>
+                    <div class="text-left space-y-1">
+                        <p class="text-sm text-body-default leading-none">
+                            {{ collab.name }}
+                        </p>
+                        <p class="text-xs text-light-muted leading-none">
+                            {{ collab.email }}
+                        </p>
+                    </div>
+                </div>
+                <button
+                    (click)="removeCollaborator(i)"
+                    class="ml-2 text-xs text-white hover:text-red-600 rounded-full p-1 bg-cross-chips flex items-center justify-center"
+                    style="width: 20px; height: 20px"
+                >
+                    x
+                </button>
+            </div>
+        </div>
+
+        <!-- Input + Add button -->
+        <div
+            class="flex items-center justify-between collab-dropdown-container relative"
+        >
+            <input
+                type="text"
+                [(ngModel)]="query"
+                (focus)="onInputFocus()"
+                (input)="onInputFocus()"
+                placeholder="Add collaborators"
+                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400"
+            />
+            <button
+                class="px-3 py-3 ml-3 bg-ui-primary text-white rounded-lg hover:bg-ui-primary text-sm font-medium flex items-center justify-center whitespace-nowrap"
+            >
+                <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                    />
+                </svg>
+            </button>
+
+            <!-- Dropdown -->
+            <div
+                *ngIf="showDropdown && filteredUsers.length > 0"
+                class="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow z-10 max-h-60 overflow-y-auto"
+            >
+                <div
+                    *ngFor="let user of filteredUsers"
+                    (click)="addCollaborator(user)"
+                    class="cursor-pointer px-4 py-2 hover:bg-gray-100 flex gap-3 items-center"
+                >
+                    <div
+                        class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium text-white"
+                        [ngClass]="user.color"
+                    >
+                        {{ user.initials }}
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">
+                            {{ user.name }}
+                        </p>
+                        <p class="text-xs text-gray-500">{{ user.email }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

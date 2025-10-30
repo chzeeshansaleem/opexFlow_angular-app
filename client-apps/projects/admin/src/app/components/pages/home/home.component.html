@@ -1,0 +1,106 @@
+<!-- home.component.html -->
+<div class="p-4 max-w-screen-xl mx-auto">
+    <!-- Search and Export -->
+    <div
+        class="dynamic-content w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 my-4"
+    >
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-[600px]">
+            <span
+                class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-link-muted"
+            >
+                <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    />
+                </svg>
+            </span>
+            <input
+                type="text"
+                placeholder="Search"
+                [(ngModel)]="searchTerm"
+                class="w-full pl-10 pr-4 py-2 rounded-md text-sm bg-chip-user focus:outline-none focus:ring-2 focus:ring-blue-500 text-link-muted"
+            />
+        </div>
+
+        <!-- Export Button -->
+        <div class="flex-shrink-0">
+            <button
+                class="w-[174px] h-[44px] bg-chip-user hover:bg-gray-200 text-link-muted text-sm py-2 px-4 rounded-[8px] border border-ui-grey flex items-center justify-center"
+                (click)="exportData()"
+            >
+                <svg
+                    class="w-4 h-4 text-link-muted pr-2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 10 14"
+                    stroke="currentColor"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 1v12m0 0 4-4m-4 4L1 9"
+                    />
+                </svg>
+                Export Data
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Tags -->
+    <app-filter-tags
+        [tags]="filteredTags()"
+        [selectedTag]="selectedTag"
+        (tagSelect)="selectTag($event)"
+    ></app-filter-tags>
+
+    <!-- Spacer -->
+    <div class="mb-4"></div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex justify-center items-center py-8">
+        <div
+            class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"
+        ></div>
+        <span class="ml-2 text-gray-600">Loading procedures...</span>
+    </div>
+
+    <!-- Procedure Cards Grid -->
+    <div
+        *ngIf="!loading"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"
+    >
+        <!-- Create New Procedure Card -->
+        <div
+            (click)="createNewProcedure()"
+            class="w-full max-w-xs mx-auto h-[306px] cursor-pointer flex flex-col items-center justify-center border border-ui-grey rounded-lg p-6 hover:shadow-md transition"
+        >
+            <div
+                class="w-12 h-12 flex items-center justify-center bg-blue-600 rounded-full text-white text-xl mb-2"
+            >
+                +
+            </div>
+            <p class="text-center text-sm font-medium text-body-dark">
+                Create a new procedure
+            </p>
+        </div>
+
+        <!-- Dynamic Cards -->
+        <app-procedure-card
+            *ngFor="let procedure of filteredProcedures"
+            [procedure]="procedure"
+            (click)="onProcedureClick(procedure)"
+            class="w-full max-w-xs mx-auto cursor-pointer"
+        >
+        </app-procedure-card>
+    </div>
+</div>

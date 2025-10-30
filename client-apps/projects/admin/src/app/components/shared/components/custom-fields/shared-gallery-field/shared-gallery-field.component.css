@@ -1,0 +1,351 @@
+/* Shared Gallery Field Component Styles */
+.shared-gallery-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Instruction Section */
+.instruction-section {
+    width: 100%;
+}
+
+.instruction-input {
+    width: 100%;
+    font-size: 10px;
+    padding: 0.75rem 0.75rem;
+    height: 60px;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    outline: none;
+    color: #6b7280;
+    transition: border-color 0.2s ease;
+    background-color: #ffffff;
+}
+
+.instruction-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.instruction-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Description Section */
+.description-section {
+    width: 100%;
+}
+
+.description-input {
+    width: 100%;
+    font-size: 10px;
+    padding: 0.75rem 0.75rem;
+    height: 60px;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    outline: none;
+    color: #6b7280;
+    transition: border-color 0.2s ease;
+    background-color: #ffffff;
+}
+
+.description-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.description-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Options Section */
+.options-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+/* Text Option Container */
+.text-option-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.text-option-input {
+    width: 100%;
+    font-size: 10px;
+    padding: 0.75rem 0.75rem;
+    height: 60px;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    outline: none;
+    color: #6b7280;
+    transition: border-color 0.2s ease;
+    background-color: #ffffff;
+}
+
+.text-option-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.text-option-input::placeholder {
+    color: #9ca3af;
+}
+
+/* Image Upload Container */
+.image-upload-container {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Upload Zone (Before Upload) */
+.upload-zone {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    border: 2px dashed #d1d5db;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f9fafb;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.upload-zone:hover {
+    border-color: #3b82f6;
+    background-color: #f0f9ff;
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.upload-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #6b7280;
+}
+
+.upload-text {
+    font-size: 8px;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* Image Preview (After Upload) */
+.image-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.preview-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.remove-image-btn:hover {
+    background-color: #dc2626;
+}
+
+.image-title-input {
+    width: 100%;
+    font-size: 8px;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease;
+    color: #6b7280;
+}
+
+.image-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 20px;
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+}
+
+.image-char {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* Remove Option Button */
+.remove-option-btn {
+    width: 28px;
+    height: 28px;
+    background-color: #f3f4f6;
+    color: #c33117;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.remove-option-btn:hover {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+/* Add Option Section */
+.add-option-section {
+    width: 100%;
+}
+
+.add-option-btn {
+    width: 100%;
+    font-size: 10px;
+    padding: 0.75rem 0.75rem;
+    height: 60px;
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-option-btn:hover {
+    background-color: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+.add-option-btn:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .option-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .text-option-container,
+    .image-upload-container {
+        width: 100%;
+    }
+
+    .preview-image {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Material Icon Styling */
+mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Focus states for accessibility */
+button:focus,
+input:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* Disabled state */
+button:disabled,
+input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.image-container {
+    position: relative;
+    display: inline-block;
+    width: 80px; /* or any fixed width */
+    height: 80px; /* or adjust based on your design */
+}
+
+.preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.remove-image-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    border-radius: 50%;
+    padding: 2px;
+    z-index: 2;
+}

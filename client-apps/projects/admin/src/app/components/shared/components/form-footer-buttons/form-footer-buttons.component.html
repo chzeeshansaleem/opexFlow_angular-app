@@ -1,0 +1,14 @@
+<div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+    <button
+        class="w-full sm:w-[180px] lg:w-[200px] px-4 lg:px-6 py-2.5 lg:py-2 text-sm border border-ui-primary rounded text-ui-primary hover:bg-blue-50 transition-colors"
+        (click)="onSave()"
+    >
+        {{ saveLabel }}
+    </button>
+    <button
+        class="w-full sm:w-[180px] lg:w-[200px] px-4 lg:px-6 py-2.5 lg:py-2 text-sm bg-ui-primary text-white rounded hover:bg-blue-700 transition-colors"
+        (click)="onContinue()"
+    >
+        {{ continueLabel }}
+    </button>
+</div>

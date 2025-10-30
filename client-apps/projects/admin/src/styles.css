@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/* CSS Variables */
+:root {
+    /* Background */
+    --background-color: #ffffff;
+    --background-secondary: #d7d7d7;
+    --background-third: #f9f9f9;
+    /* Text Colors */
+    --text-color: #525252;
+    --link-text-color: #8b8b8b;
+    --text-color-dark: #121212;
+    --text-light-muted: #b2b2b2;
+    /* Link/Button Active */
+    --primary-color: #0018ee;
+
+    /* User attached background (e.g., tags or chips) */
+    --user-attached-color: #ededed;
+    --tags-bg-color: #b0b7fa80;
+
+    /* Borders */
+    --border-color-light: #e4e4e4;
+    --border-color-dark: #c4c4c4;
+
+    /* Font */
+    --font-family-base: 'Open Sans', sans-serif;
+}
+
+html {
+    font-family: var(--font-family-base), sans-serif;
+}
+
+/* ✅ Global utility classes */
+.text-body-default {
+    color: var(--text-color);
+}
+
+.text-link-muted {
+    color: var(--link-text-color);
+}
+.text-body-dark {
+    color: var(--text-color-dark);
+}
+
+.text-light-muted {
+    color: var(--text-light-muted);
+}
+
+.text-light-gray {
+    color: var(--border-color-dark);
+}
+.bg-surface-default {
+    background-color: var(--background-color);
+}
+
+.bg-surface-subtle {
+    background-color: var(--background-secondary);
+}
+.bg-inner-modal {
+    background-color: var(--background-third);
+}
+.bg-chip-tag {
+    background-color: var(--tags-bg-color);
+}
+
+.bg-link-color {
+    background-color: var(--link-text-color);
+}
+.bg-chip-user {
+    background-color: var(--user-attached-color);
+}
+
+.border-ui-light {
+    border-color: var(--border-color-light);
+}
+
+.border-ui-dark {
+    border-color: var(--border-color-dark);
+}
+
+.text-ui-primary {
+    color: var(--primary-color);
+}
+
+.bg-ui-primary {
+    background-color: var(--primary-color);
+}
+
+.font-app-base {
+    font-family: var(--font-family-base), sans-serif;
+}
+
+.border-ui-grey {
+    border-color: var(--link-text-color);
+}
+
+.border-ui-primary {
+    border-color: var(--primary-color);
+}
+.border-field {
+    border-color: var(--background-secondary);
+}
+.bg-cross-chips {
+    background-color: var(--border-color-dark);
+}

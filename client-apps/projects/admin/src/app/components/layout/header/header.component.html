@@ -1,0 +1,247 @@
+<!-- Header -->
+<nav #fixedSection class="bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <img
+                    class="h-8 w-auto"
+                    src="/shared/logos/opex6.png"
+                    alt="opex6"
+                />
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden sm:flex space-x-6 items-center">
+                <a
+                    *ngFor="let link of navLinks"
+                    [routerLink]="link.path"
+                    routerLinkActive="text-ui-primary"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    class="text-[16px] leading-none text-link-muted tracking-[0.02em] hover:text-ui-primary font-normal transition-colors duration-200"
+                >
+                    {{ link.label }}
+                </a>
+            </div>
+
+            <!-- Right Side: Notifications + Profile -->
+            <div class="hidden sm:flex items-center space-x-4 relative">
+                <!-- Notification Bell -->
+                <app-icon
+                    [type]="icon"
+                    class="w-10 h-10 text-ui-primary"
+                    (click)="goToNotifications()"
+                ></app-icon>
+
+                <!-- Profile Dropdown -->
+                <div class="relative">
+                    <button
+                        (click)="toggleDropdown()"
+                        class="flex items-center gap-2 text-gray-600 hover:text-blue-600 focus:outline-none"
+                        aria-haspopup="true"
+                        [attr.aria-expanded]="isDropdownOpen"
+                    >
+                        <img
+                            class="h-8 w-8 rounded-full"
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                            alt="Profile"
+                        />
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div
+                        *ngIf="isDropdownOpen"
+                        class="absolute right-0 mt-2 z-60 bg-white border border-gray-200 rounded-md shadow-lg z-10"
+                        style="width: 261px; height: 313px"
+                    >
+                        <!-- Profile Section -->
+                        <div
+                            class="flex items-center gap-3 px-4 py-3 border-b border-gray-200"
+                        >
+                            <img
+                                class="w-10 h-10 rounded-full"
+                                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                alt="Profile"
+                            />
+                            <div>
+                                <p class="text-gray-900 text-[16px]">
+                                    Manu Lakha
+                                </p>
+                                <span class="text-gray-300 text-sm"
+                                    >manu.lakhalean6.com</span
+                                >
+                                <a
+                                    href="#"
+                                    class="block py-1 text-blue-700 text-[16px]"
+                                    >Profile Settings</a
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Demos (with nested submenu opening left) -->
+                        <div class="relative group">
+                            <button
+                                class="w-full text-left px-4 py-2 text-[14px] text-gray-700 hover:bg-gray-100 flex items-center justify-between"
+                                [ngStyle]="{
+                                    color: 'var(--link-text-color)',
+                                    fontWeight: '400',
+                                }"
+                            >
+                                Demos
+                                <svg
+                                    class="w-4 h-4 transform group-hover:rotate-90 transition-transform"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 5l7 7-7 7"
+                                    />
+                                </svg>
+                            </button>
+                            <div
+                                class="absolute top-0 right-full mt-0 mr-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg hidden group-hover:block z-20"
+                            >
+                                <a
+                                    href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                    [ngStyle]="{
+                                        color: 'var(--link-text-color)',
+                                        fontWeight: '400',
+                                    }"
+                                    >Demo 1</a
+                                >
+                                <a
+                                    href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                    [ngStyle]="{
+                                        color: 'var(--link-text-color)',
+                                        fontWeight: '400',
+                                    }"
+                                    >Demo 2</a
+                                >
+                                <a
+                                    href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                    [ngStyle]="{
+                                        color: 'var(--link-text-color)',
+                                        fontWeight: '400',
+                                    }"
+                                    >Demo 3</a
+                                >
+                            </div>
+                        </div>
+
+                        <hr class="my-1 border-gray-200" />
+
+                        <!-- Other Links -->
+                        <a
+                            href="#"
+                            class="block px-4 py-4 text-sm text-gray-700 hover:bg-gray-100"
+                            [ngStyle]="{
+                                color: 'var(--link-text-color)',
+                                fontWeight: '400',
+                            }"
+                            >Download App</a
+                        >
+                        <a
+                            href="#"
+                            class="block px-4 py-4 text-sm text-gray-700 hover:bg-gray-100"
+                            [ngStyle]="{
+                                color: 'var(--link-text-color)',
+                                fontWeight: '400',
+                            }"
+                            >Support</a
+                        >
+                        <a
+                            href="#"
+                            class="block px-4 py-4 text-sm text-red-600 hover:bg-gray-100"
+                            [ngStyle]="{
+                                color: 'var(--link-text-color)',
+                                fontWeight: '400',
+                            }"
+                            >Logout</a
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu button -->
+            <div class="sm:hidden flex items-center">
+                <button
+                    (click)="toggleMobileMenu()"
+                    type="button"
+                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-blue-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-600"
+                    aria-controls="mobile-menu"
+                    [attr.aria-expanded]="isMobileMenuOpen"
+                >
+                    <span class="sr-only">Open main menu</span>
+                    <svg
+                        *ngIf="!isMobileMenuOpen"
+                        class="block h-6 w-6"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"
+                        />
+                    </svg>
+                    <svg
+                        *ngIf="isMobileMenuOpen"
+                        class="block h-6 w-6"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12"
+                        />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu, show/hide based on menu state -->
+    <div
+        *ngIf="isMobileMenuOpen"
+        class="sm:hidden px-2 pt-2 pb-3 space-y-1 border-t border-gray-200"
+        id="mobile-menu"
+    >
+        <a
+            *ngFor="let link of navLinks"
+            [routerLink]="link.path"
+            routerLinkActive="text-blue-600"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="block px-3 py-2 rounded-md text-base font-normal text-gray-600 hover:text-blue-600"
+            >{{ link.label }}</a
+        >
+    </div>
+</nav>

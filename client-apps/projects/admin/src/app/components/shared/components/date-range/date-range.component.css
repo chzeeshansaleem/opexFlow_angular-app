@@ -1,0 +1,39 @@
+/* date-range.component.css */
+
+/* Hide the default date picker icon across all browsers */
+.hide-date-icon::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+.hide-date-icon::-webkit-inner-spin-button,
+.hide-date-icon::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+.hide-date-icon::-moz-calendar-picker-indicator {
+    display: none;
+}
+
+/* Edge */
+.hide-date-icon::-ms-calendar-picker-indicator {
+    display: none;
+}
+
+/* Additional styling for better UX */
+.hide-date-icon {
+    position: relative;
+}
+
+/* Ensure the entire field area is clickable */
+.hide-date-icon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+}

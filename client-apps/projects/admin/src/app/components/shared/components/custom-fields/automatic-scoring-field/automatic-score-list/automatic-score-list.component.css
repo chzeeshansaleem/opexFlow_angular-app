@@ -1,0 +1,202 @@
+::ng-deep .mat-mdc-form-field .mat-mdc-form-field-wrapper {
+    padding-bottom: 0;
+}
+
+::ng-deep .mat-mdc-form-field-outline {
+    border-radius: 6px;
+}
+
+::ng-deep .mat-mdc-checkbox {
+    --mdc-checkbox-selected-checkmark-color: white;
+    --mdc-checkbox-selected-focus-icon-color: var(--primary-color);
+    --mdc-checkbox-selected-hover-icon-color: var(--primary-color);
+    --mdc-checkbox-selected-icon-color: var(--primary-color);
+    --mdc-checkbox-selected-pressed-icon-color: var(--primary-color);
+}
+
+::ng-deep .mat-mdc-menu-panel {
+    border-radius: 8px;
+    box-shadow:
+        0 4px 6px -1px rgb(0 0 0 / 0.1),
+        0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+/* Automatic Score List Styles */
+.score-item {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.score-item:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.criterion-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-weight: 500;
+    color: #374151;
+}
+
+.criterion-input:focus {
+    outline: none;
+    border-bottom: 2px solid #3b82f6;
+}
+
+.score-option {
+    transition: background-color 0.2s ease;
+}
+
+.score-option:hover {
+    background-color: #f9fafb;
+}
+
+.score-input {
+    text-align: center;
+}
+
+.assign-score-button {
+    transition: all 0.2s ease;
+}
+
+.assign-score-button:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.drag-handle {
+    cursor: move;
+    color: #9ca3af;
+}
+
+.drag-handle:hover {
+    color: #6b7280;
+}
+
+.delete-button {
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+}
+
+/* Dynamic Options Styles */
+.option-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.option-row:last-child {
+    border-bottom: none;
+}
+
+.option-label-input {
+    width: 150px;
+    height: 38px;
+    font-size: 10px;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #6b7280;
+    transition: border-color 0.2s ease;
+}
+
+.option-label-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.option-score-input {
+    width: 150px;
+    height: 38px;
+    font-size: 10px;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    text-align: center;
+    color: #6b7280;
+    transition: border-color 0.2s ease;
+}
+
+.option-score-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.option-score-input:disabled {
+    background-color: #f9fafb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.remove-option-button {
+    color: #ef4444;
+    transition: color 0.2s ease;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.remove-option-button:hover {
+    color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.add-option-button {
+    transition: all 0.2s ease;
+    font-size: 10px;
+    padding: 8px 12px;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.add-option-button:hover {
+    color: #2563eb;
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+}
+
+.add-row-button {
+    color: #3b82f6;
+    transition: all 0.2s ease;
+    font-size: 12px;
+    padding: 6px 12px;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.add-row-button:hover {
+    color: #2563eb;
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+}
+
+/* Instructions textarea */
+.instructions-textarea {
+    width: 100%;
+    font-size: 10px;
+    padding: 12px;
+    height: 80px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #6b7280;
+    resize: none;
+    transition: border-color 0.2s ease;
+}
+
+.instructions-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.instructions-textarea::placeholder {
+    color: #9ca3af;
+}

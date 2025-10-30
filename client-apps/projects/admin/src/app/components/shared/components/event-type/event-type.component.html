@@ -1,0 +1,68 @@
+<div
+    class="bg-inner-modal border border-gray-200 rounded-lg p-6 max-w-md mx-auto"
+>
+    <!-- Search Bar -->
+    <div class="relative mb-6">
+        <div
+            class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
+        >
+            <svg
+                class="w-5 h-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                ></path>
+            </svg>
+        </div>
+        <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            (ngModelChange)="onSearchChange()"
+            [placeholder]="placeholder"
+            class="w-full pl-10 pr-4 py-3 bg-white text-gray-900 placeholder-gray-500 focus:outline-none"
+        />
+    </div>
+
+    <!-- Dynamic Filter Options -->
+    <div class="space-y-4">
+        <div
+            class="flex items-center"
+            *ngFor="let option of filterOptions; trackBy: trackByValue"
+        >
+            <input
+                [id]="option.value"
+                type="radio"
+                name="filterOption"
+                [value]="option.value"
+                [(ngModel)]="selectedFilter"
+                (ngModelChange)="onFilterChange()"
+                class="w-4 h-4 text-ui-primary bg-gray-100 border-gray-300"
+            />
+            <label
+                [for]="option.value"
+                class="ml-3 flex items-center text-sm font-medium text-link-muted cursor-pointer"
+            >
+                <svg
+                    class="w-4 h-4 mr-2 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        [attr.d]="option.icon"
+                    ></path>
+                </svg>
+                {{ option.label }}
+            </label>
+        </div>
+    </div>
+</div>

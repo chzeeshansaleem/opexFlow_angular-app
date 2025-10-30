@@ -1,0 +1,183 @@
+.action-field-container {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.action-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.action-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+}
+
+.action-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.drag-handle,
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    color: #6c757d;
+    transition: all 0.2s;
+}
+
+.drag-handle:hover,
+.delete-btn:hover {
+    background: #e9ecef;
+    color: #495057;
+}
+
+.action-selector {
+    margin-bottom: 16px;
+}
+
+.action-dropdown {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.action-dropdown:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.action-dropdown.error {
+    border-color: #dc3545;
+}
+
+.dynamic-fields {
+    margin-top: 16px;
+}
+
+.field-group {
+    margin-bottom: 16px;
+}
+
+.field-label {
+    display: block;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.field-input.error {
+    border-color: #dc3545;
+}
+
+.field-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.recipient-options,
+.template-variables {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.option-label,
+.variable-label {
+    display: block;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.option-buttons,
+.variable-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.option-btn,
+.variable-btn {
+    padding: 6px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-btn:hover,
+.variable-btn:hover {
+    background: #e9ecef;
+}
+
+.option-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-input {
+    width: 16px;
+    height: 16px;
+}
+
+.checkbox-text {
+    font-size: 14px;
+    color: #495057;
+}
+
+.error-message {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    color: #721c24;
+    font-size: 13px;
+}

@@ -1,0 +1,81 @@
+<div
+    class="flex flex-col gap-4 automatic-scoring-field"
+    *ngIf="isAutomaticScoringField(field)"
+>
+    <!-- Header with drag handle and delete button -->
+
+    <!-- Scoring Items Container -->
+    <div
+        cdkDropList
+        [cdkDropListData]="field.scoringItems || []"
+        (cdkDropListDropped)="onDrop($event)"
+        class="space-y-4"
+    >
+        <div
+            *ngFor="let item of field.scoringItems; let i = index"
+            cdkDrag
+            class="bg-white rounded-lg score-item"
+        >
+            <app-automatic-score-list
+                [scoringItem]="item"
+                [index]="i"
+                (itemChange)="onScoringItemChange($event, i)"
+                (removeItem)="removeScoringItem(i)"
+            ></app-automatic-score-list>
+        </div>
+    </div>
+
+    <!-- Add New Scoring Item Button -->
+    <button
+        (click)="addNewScoringItem()"
+        class="w-full h-12 max-h-12 bg-cross-chips rounded-lg px-4 flex items-center justify-center gap-2 text-gray-500 add-button"
+    >
+        <span class="text-sm">Click to add new automatic scoring input</span>
+    </button>
+
+    <!-- Score Range Configuration -->
+    <div
+        class="bg-white border border-gray-200 rounded-lg p-4 space-y-4 score-range-container"
+    >
+        <div
+            class="flex items-center justify-between"
+            style="width: 284px; height: 44px"
+        >
+            <label class="text-sm text-gray-600 mr-2">Maximum number</label>
+            <input
+                type="number"
+                [(ngModel)]="field.maxTotal"
+                (ngModelChange)="onFieldChange()"
+                placeholder="Maximum total"
+                class="flex-1 h-11 px-3 w-[150px] border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                style="height: 44px"
+            />
+        </div>
+
+        <div
+            class="flex items-center justify-between"
+            style="width: 284px; height: 44px"
+        >
+            <label class="text-sm text-gray-600 mr-2">Minimum number</label>
+            <input
+                type="number"
+                [(ngModel)]="field.minTotal"
+                (ngModelChange)="onFieldChange()"
+                placeholder="Minimum total"
+                class="flex-1 h-11 w-[150px] px-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                style="height: 44px"
+            />
+        </div>
+
+        <div class="flex items-center justify-between" style="height: 44px">
+            <input
+                type="text"
+                [(ngModel)]="field.hygieneScore"
+                (ngModelChange)="onFieldChange()"
+                placeholder="Enter hygiene score"
+                class="w-full h-11 px-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                style="height: 44px"
+            />
+        </div>
+    </div>
+</div>

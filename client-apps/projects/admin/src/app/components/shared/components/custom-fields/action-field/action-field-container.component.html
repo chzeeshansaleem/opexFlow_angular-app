@@ -1,0 +1,48 @@
+<div class="action-container">
+    <div class="container-header">
+        <h3 class="container-title">Actions</h3>
+        <button type="button" class="add-action-btn" (click)="addAction()">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd"
+                />
+            </svg>
+            Add Action
+        </button>
+    </div>
+
+    <div class="actions-list">
+        <div
+            *ngFor="let action of actions; trackBy: trackByIndex; let i = index"
+            class="action-item"
+            [class.dragging]="draggedIndex === i"
+        >
+            <app-action-field
+                [value]="action"
+                [availableActions]="availableActions"
+                [availableTemplates]="availableTemplates"
+                (valueChange)="onActionChange(i, $event)"
+                (delete)="removeAction(i)"
+            >
+            </app-action-field>
+        </div>
+    </div>
+
+    <div *ngIf="actions.length === 0" class="empty-state">
+        <div class="empty-icon">
+            <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd"
+                />
+            </svg>
+        </div>
+        <p class="empty-text">No actions configured</p>
+        <p class="empty-subtext">
+            Add actions to define what happens when this form is submitted
+        </p>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="flex flex-wrap gap-3 mt-4">
+    <div
+        *ngFor="let file of files; let i = index"
+        class="relative flex flex-col items-start border border-gray-300 rounded p-1"
+        style="width: 58px; height: 60px"
+    >
+        <button
+            (click)="onRemoveFile(i)"
+            class="absolute top-1 right-0.5 bg-gray-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs shadow hover:bg-gray-600 z-10"
+            title="Remove file"
+        >
+            ×
+        </button>
+
+        <ng-container [ngSwitch]="getFileExtension(file.name)">
+            <img
+                *ngSwitchCase="'png'"
+                [src]="getFileSrc(file)"
+                class="w-8 h-8 object-cover rounded"
+            />
+            <img
+                *ngSwitchCase="'jpg'"
+                [src]="getFileSrc(file)"
+                class="w-8 h-8 object-cover rounded"
+            />
+            <img
+                *ngSwitchCase="'pdf'"
+                [src]="'/icons/pdf.svg'"
+                class="w-8 h-8 rounded"
+            />
+
+            <svg
+                *ngSwitchDefault
+                class="w-8 h-8 text-gray-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 4h16v16H4z"
+                />
+            </svg>
+        </ng-container>
+
+        <div
+            class="text-[10px] text-gray-600 truncate w-full text-center mt-1"
+            [title]="file.name"
+        >
+            {{ getDisplayName(file.name) }}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="flex flex-col gap-2" *ngIf="isDropdownField(field)">
+    <!-- Label Textarea -->
+    <textarea
+        [(ngModel)]="field.customLabel"
+        [placeholder]="field.placeholder || 'Enter instruction/question here'"
+        class="w-full text-[10px] px-3 py-2 h-[80px] border border-gray-300 rounded-md focus:outline-none text-link-muted resize-none"
+        (ngModelChange)="onFieldChange()"
+    ></textarea>
+
+    <!-- Description Textarea (shown when addDescription is true) -->
+    <textarea
+        *ngIf="field.addDescription"
+        [(ngModel)]="field.description"
+        placeholder="Enter description here..."
+        class="w-full text-[10px] px-3 py-2 h-[60px] border border-gray-300 rounded-md focus:outline-none text-link-muted resize-none"
+        (ngModelChange)="onFieldChange()"
+    ></textarea>
+
+    <!-- Options Section -->
+    <div class="space-y-2 border border-gray-300 rounded-md p-2">
+        <div
+            *ngFor="let option of field.options; let i = index"
+            class="flex items-center gap-2"
+        >
+            <span class="text-[10px] text-link-muted w-4">{{ i + 1 }}.</span>
+            <span class="text-[10px] text-link-muted flex-1">{{ option }}</span>
+            <button
+                (click)="removeOption(i)"
+                class="text-link-muted hover:text-red-700 text-xs"
+                type="button"
+            >
+                <mat-icon class="text-sm">close</mat-icon>
+            </button>
+        </div>
+
+        <!-- Add Option -->
+        <div class="flex items-center gap-2">
+            <span class="text-[10px] text-link-muted w-4"
+                >{{ (field.options?.length || 0) + 1 }}.</span
+            >
+            <input
+                type="text"
+                [(ngModel)]="newOption"
+                placeholder="Add Option"
+                class="text-[10px] text-link-muted flex-1 border-none outline-none bg-transparent"
+                (keyup.enter)="addOption()"
+                (blur)="addOption()"
+            />
+        </div>
+    </div>
+</div>
+
+<!-- Conditional Input Component -->
+<div class="mt-4">
+    <app-conditional-input
+        [parentField]="field"
+        [availableFields]="availableFields"
+        [fieldTemplates]="fieldTemplates"
+        (conditionalInputsChange)="onConditionalInputsChange($event)"
+    ></app-conditional-input>
+</div>

@@ -1,0 +1,104 @@
+<h3 [ngClass]="titleClass">Tags</h3>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+    <!-- Selected Tags (Chips) -->
+    <div class="flex flex-wrap gap-2 mb-2">
+        <span
+            *ngFor="let tag of selectedTags"
+            class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-chip-tag h-[30px] text-body-default"
+        >
+            {{ tag.name }}
+            <button
+                (click)="removeTag(tag)"
+                class="ml-2 text-xs text-white hover:text-red-600 rounded-full p-1 bg-cross-chips flex items-center justify-center"
+                style="width: 20px; height: 20px"
+            >
+                x
+            </button>
+        </span>
+    </div>
+
+    <!-- Input + Button in same row -->
+    <div class="flex items-start gap-3 mt-4">
+        <!-- Input Field -->
+        <div class="relative flex-1">
+            <input
+                [(ngModel)]="tagSearch"
+                (focus)="showDropdown = true"
+                (click)="showDropdown = true"
+                placeholder="Add tag"
+                class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none placeholder-gray-400"
+                type="text"
+                [disabled]="loading"
+            />
+
+            <!-- Dropdown Suggestions -->
+            <div
+                *ngIf="
+                    showDropdown &&
+                    (filteredTags.length > 0 || tagSearch.trim())
+                "
+                class="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-y-auto"
+            >
+                <!-- Loading state -->
+                <div *ngIf="loading" class="px-3 py-2 text-sm text-gray-500">
+                    Loading tags...
+                </div>
+
+                <!-- Existing tags -->
+                <ul
+                    *ngIf="!loading && filteredTags.length > 0"
+                    class="divide-y divide-gray-200"
+                >
+                    <li
+                        *ngFor="let tag of filteredTags"
+                        (click)="selectTag(tag)"
+                        class="px-3 py-2 cursor-pointer hover:bg-gray-100 text-sm flex items-center"
+                    >
+                        <span class="flex-1">{{ tag.name }}</span>
+                    </li>
+                </ul>
+
+                <!-- Create new tag option -->
+                <div
+                    *ngIf="!loading && tagSearch.trim() && !hasExistingTag()"
+                    class="px-3 py-2 text-sm text-blue-600 border-t border-gray-200 bg-blue-50"
+                >
+                    Create new tag: "{{ tagSearch }}"
+                </div>
+
+                <!-- No results -->
+                <div
+                    *ngIf="
+                        !loading &&
+                        filteredTags.length === 0 &&
+                        !tagSearch.trim()
+                    "
+                    class="px-3 py-2 text-sm text-gray-500"
+                >
+                    No tags available
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Button -->
+        <button
+            (click)="addNewTag()"
+            [disabled]="!tagSearch.trim() || loading"
+            class="px-3 py-3 bg-ui-primary text-white rounded-lg hover:bg-ui-primary text-sm font-medium flex items-center justify-center whitespace-nowrap"
+        >
+            <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                />
+            </svg>
+        </button>
+    </div>
+</div>

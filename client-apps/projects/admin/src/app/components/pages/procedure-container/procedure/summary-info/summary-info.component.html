@@ -1,0 +1,27 @@
+<h3 class="text-base text-body-default">Info</h3>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+    <!-- Display text or textarea based on isEditing -->
+    <div class="mb-4">
+        <p *ngIf="!isEditing" class="text-sm text-link-muted">
+            {{ infoText }}
+        </p>
+
+        <textarea
+            *ngIf="isEditing"
+            [(ngModel)]="infoText"
+            (ngModelChange)="onInfoTextChange($event)"
+            [disabled]="disabled"
+            class="w-full text-sm text-gray-800 border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            rows="4"
+        ></textarea>
+    </div>
+
+    <!-- Toggle button -->
+    <button
+        (click)="toggleEdit()"
+        [disabled]="disabled"
+        class="text-ui-primary hover:text-blue-700 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+        {{ isEditing ? 'Save' : 'Edit' }}
+    </button>
+</div>

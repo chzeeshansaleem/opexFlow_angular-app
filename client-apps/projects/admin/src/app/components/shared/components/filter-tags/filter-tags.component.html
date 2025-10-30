@@ -1,0 +1,33 @@
+<!-- Filter by Tags -->
+<div class="mb-2 text-sm text-gray-700 font-semibold">Filter by tags</div>
+
+<!-- Tag Chips -->
+<div class="flex flex-wrap gap-2 mb-6">
+    <button
+        *ngFor="let tag of filteredTags"
+        (click)="onTagClick(tag.name)"
+        [ngClass]="{
+            'bg-ui-primary text-white': selectedTag === tag.name,
+            'bg-chip-tag text-body-default': selectedTag !== tag.name,
+        }"
+        class="px-3 py-[2px] rounded-full text-sm font-medium transition duration-200 min-h-[24px] max-h-[24px] flex items-center gap-1"
+        [title]="
+            'Status: ' + tag.status + ' | Procedures: ' + tag.procedureCount
+        "
+    >
+        {{ tag.name }} ({{ tag.procedureCount }})
+    </button>
+
+    <!-- No tags message -->
+    <div
+        *ngIf="filteredTags.length === 0 && tags.length > 0"
+        class="text-sm text-gray-500 px-3 py-2"
+    >
+        No tags match your search
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="tags.length === 0" class="text-sm text-gray-500 px-3 py-2">
+        No tags available
+    </div>
+</div>

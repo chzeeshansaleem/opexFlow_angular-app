@@ -1,0 +1,38 @@
+<div class="w-full max-w-6xl mx-auto p-4 md:p-6">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="flex justify-center items-center py-8">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <span class="ml-3 text-gray-600">Loading confirmation data...</span>
+    </div>
+
+    <!-- Form Content -->
+    <div *ngIf="!loading">
+        <app-scheduling
+            [schedulingData]="schedulingData"
+            (schedulingChange)="handleScheduling($event)"
+        ></app-scheduling>
+
+        <app-trigger
+            [triggerData]="triggerData"
+            (triggerChanged)="onTriggerChange($event)"
+        ></app-trigger>
+
+        <ng-container *ngIf="!isTrainingForm">
+            <app-training-reccomendation
+                [trainingRecommendationData]="trainingRecommendationData"
+                (trainingRecommendationChange)="onTrainingRecommendationChange($event)"
+            ></app-training-reccomendation>
+        </ng-container>
+
+        <app-approval-request
+            [approvalRequestData]="approvalRequestData"
+            (approvalRequestChange)="onApprovalRequestChange($event)"
+        ></app-approval-request>
+
+        <app-identity-confirmation
+            [requestIdentityConfirmation]="confirmIdentity"
+            (requestIdentityConfirmationChange)="onIdentityConfirmationChange($event)"
+            (requestIdentityConfirmationChangeEvent)="onIdentityConfirmationChange($event)"
+        ></app-identity-confirmation>
+    </div>
+</div>

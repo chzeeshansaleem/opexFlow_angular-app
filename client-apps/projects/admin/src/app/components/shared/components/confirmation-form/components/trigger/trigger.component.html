@@ -1,0 +1,228 @@
+<div class="md:p-2">
+    <h2 class="text-lg font-semibold text-body-dark">Trigger</h2>
+</div>
+<div class="bg-white rounded-lg shadow-sm mb-6">
+    <div class="p-4 md:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6">
+            <!-- Trigger Conditions -->
+            <div>
+                <label class="block text-sm font-medium text-body-dark mb-2"
+                    >Trigger Conditions</label
+                >
+                <div class="relative trigger-conditions-dropdown">
+                    <button
+                        type="button"
+                        (click)="toggleTriggerConditionsDropdown()"
+                        class="w-full px-3 py-2 border border-ui-light bg-inner-modal text-light-muted rounded-md focus:outline-none text-sm text-left flex justify-between items-center"
+                    >
+                        {{ getTriggerConditionsLabel() }}
+                        <svg
+                            class="w-4 h-4 text-light-muted"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            ></path>
+                        </svg>
+                    </button>
+
+                    <div
+                        *ngIf="isTriggerConditionsDropdownOpen"
+                        class="absolute z-10 mt-1 w-full bg-white border border-ui-light rounded-md shadow-lg max-h-60 overflow-auto"
+                    >
+                        <div class="p-2">
+                            <div
+                                *ngFor="let condition of triggerConditions"
+                                class="flex items-center p-2 hover:bg-gray-50 rounded-md cursor-pointer"
+                                (click)="
+                                    selectTriggerCondition(condition.value)
+                                "
+                            >
+                                <input
+                                    type="checkbox"
+                                    [checked]="
+                                        selectedTriggerCondition ===
+                                        condition.value
+                                    "
+                                    class="w-4 h-4 text-blue-600 border-ui-light bg-inner-modal rounded focus:ring-blue-500 focus:ring-2 mr-3"
+                                    (click)="$event.stopPropagation()"
+                                />
+                                <label
+                                    class="text-sm text-light-muted cursor-pointer flex-1"
+                                    >{{ condition.label }}</label
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Options -->
+            <div>
+                <label class="block text-sm font-medium text-body-dark mb-2"
+                    >Alert options</label
+                >
+                <div class="relative alert-options-dropdown">
+                    <button
+                        type="button"
+                        (click)="toggleAlertOptionsDropdown()"
+                        class="w-full px-3 py-2 border border-ui-light bg-inner-modal text-light-muted rounded-md focus:outline-none text-sm text-left flex justify-between items-center"
+                    >
+                        {{ getAlertOptionsLabel() }}
+
+                        <svg
+                            class="w-4 h-4 text-light-muted"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            ></path>
+                        </svg>
+                    </button>
+
+                    <div
+                        *ngIf="isAlertOptionsDropdownOpen"
+                        class="absolute z-10 mt-1 w-full bg-white border border-ui-light rounded-md shadow-lg max-h-60 overflow-auto"
+                    >
+                        <div class="p-2">
+                            <div
+                                *ngFor="let option of alertOptions"
+                                class="flex items-center p-2 hover:bg-gray-50 rounded-md cursor-pointer"
+                                (click)="
+                                    toggleAlertOptionSelection(option.value)
+                                "
+                            >
+                                <input
+                                    type="checkbox"
+                                    [checked]="
+                                        isAlertOptionSelected(option.value)
+                                    "
+                                    class="w-4 h-4 text-blue-600 border-ui-light bg-inner-modal rounded focus:ring-blue-500 focus:ring-2 mr-3"
+                                    (click)="$event.stopPropagation()"
+                                />
+                                <label
+                                    class="text-sm text-light-muted cursor-pointer flex-1"
+                                    >{{ option.label }}</label
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6">
+            <!-- Teams to Alert -->
+            <app-teams
+                [title]="'Add Teams/ Users'"
+                [titleClass]="'text-sm text-body-dark font-medium'"
+                (teamsChanged)="onTeamsChanged($event)"
+            ></app-teams>
+
+            <!-- Users to Alert -->
+            <app-collaborators
+                [title]="'Users to Alert'"
+                [titleClass]="'text-sm text-body-dark font-medium'"
+                (collaboratorsChanged)="onCollaboratorsChanged($event)"
+            ></app-collaborators>
+        </div>
+        <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-12 md:col-span-6">
+                <!-- Your dropdown code starts here -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-body-dark mb-2"
+                        >Team completion options</label
+                    >
+                    <div class="relative team-completion-dropdown">
+                        <button
+                            type="button"
+                            (click)="toggleTeamCompletionDropdown()"
+                            class="w-full px-3 py-2 border border-ui-light bg-inner-modal text-light-muted rounded-md focus:outline-none text-sm text-left flex justify-between items-center"
+                        >
+                            {{
+                                selectedTeamCompletionOption || 'Select option'
+                            }}
+                            <svg
+                                class="w-4 h-4 text-light-muted"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 9l-7 7-7-7"
+                                ></path>
+                            </svg>
+                        </button>
+
+                        <div
+                            *ngIf="isTeamCompletionDropdownOpen"
+                            class="absolute z-10 mt-1 w-full bg-white border border-ui-light rounded-md shadow-lg max-h-60 overflow-auto"
+                        >
+                            <div class="p-2">
+                                <div
+                                    *ngFor="let option of teamCompletionOptions"
+                                    class="flex items-center p-2 hover:bg-gray-50 rounded-md cursor-pointer"
+                                    (click)="selectTeamCompletionOption(option)"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        [checked]="
+                                            selectedTeamCompletionOption ===
+                                            option
+                                        "
+                                        class="w-4 h-4 text-blue-600 border-ui-light bg-inner-modal rounded focus:outline-none mr-3"
+                                        (click)="$event.stopPropagation()"
+                                    />
+                                    <label
+                                        class="text-sm text-light-muted cursor-pointer flex-1"
+                                        >{{ option }}</label
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of dropdown code -->
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <label class="flex items-center cursor-pointer">
+                <input
+                    type="checkbox"
+                    [(ngModel)]="allowCompletionAfterDueDate"
+                    (ngModelChange)="emitTriggerData()"
+                    class="w-4 h-4 text-blue-600 border-ui-light rounded focus:outline-none"
+                />
+                <span class="ml-2 text-sm text-light-muted"
+                    >Allow completion of task after due date</span
+                >
+            </label>
+
+            <label class="flex items-center cursor-pointer">
+                <input
+                    type="checkbox"
+                    [(ngModel)]="markTaskAsDoneAfterDueDate"
+                    (ngModelChange)="emitTriggerData()"
+                    class="w-4 h-4 text-blue-600 border-ui-light rounded focus:outline-none"
+                />
+                <span class="ml-2 text-sm text-light-muted"
+                    >Mark task as done after due date</span
+                >
+            </label>
+        </div>
+    </div>
+</div>

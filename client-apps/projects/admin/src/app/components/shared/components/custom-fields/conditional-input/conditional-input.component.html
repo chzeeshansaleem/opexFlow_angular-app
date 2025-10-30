@@ -1,0 +1,143 @@
+<div class="conditional-input-container">
+    <!-- Conditional Inputs Section -->
+    <div class="conditional-inputs-section">
+        <div class="space-y-4">
+            <div
+                *ngFor="
+                    let conditionalInput of conditionalInputs;
+                    let i = index
+                "
+                class="conditional-input-card bg-white border border-gray-300 rounded-lg p-4"
+            >
+                <!-- Conditional Input Header -->
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-medium text-gray-700"
+                            >If answer is:</span
+                        >
+                        <select
+                            [(ngModel)]="conditionalInput.selectedOption"
+                            class="px-3 py-1 border border-gray-300 rounded text-xs bg-gray-50"
+                            (change)="emitChange()"
+                        >
+                            <option
+                                *ngFor="let option of availableOptions"
+                                [value]="option"
+                                [disabled]="
+                                    usedOptions.has(option) &&
+                                    conditionalInput.selectedOption !== option
+                                "
+                            >
+                                {{ option }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button
+                            (click)="removeConditionalInput(i)"
+                            class="text-gray-500 hover:text-red-600 transition-colors"
+                            type="button"
+                        >
+                            <mat-icon class="text-sm">delete</mat-icon>
+                        </button>
+                        <button
+                            class="text-gray-500 hover:text-gray-700 transition-colors"
+                            type="button"
+                        >
+                            <mat-icon class="text-sm">more_vert</mat-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Button for Manual Field Addition -->
+                <div class="mb-3">
+                    <button
+                        (click)="addTestField(conditionalInput)"
+                        class="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition-colors"
+                        type="button"
+                    >
+                        Add Test Field
+                    </button>
+                </div>
+
+                <!-- Drop Zone for Fields -->
+                <div
+                    class="drop-zone border-2 border-dashed border-gray-300 rounded-lg p-4 min-h-[100px] bg-gray-50"
+                    cdkDropList
+                    [cdkDropListData]="conditionalInput.conditionalFields"
+                    (cdkDropListDropped)="onDrop($event, conditionalInput)"
+                    [cdkDropListConnectedTo]="['field-templates']"
+                >
+                    <div
+                        *ngIf="conditionalInput.conditionalFields.length === 0"
+                        class="text-center text-gray-500 text-xs"
+                    >
+                        Drag new input element here
+                    </div>
+
+                    <!-- Dropped Fields -->
+                    <div
+                        *ngFor="
+                            let field of conditionalInput.conditionalFields;
+                            let fieldIndex = index
+                        "
+                        class="dropped-field bg-white border border-gray-200 rounded p-2 mb-2 cursor-move"
+                        cdkDrag
+                    >
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <mat-icon class="text-sm text-gray-500"
+                                    >drag_indicator</mat-icon
+                                >
+                                <span class="text-xs">{{
+                                    field.customLabel || field.label
+                                }}</span>
+                                <span class="text-xs text-gray-500"
+                                    >({{ field.type }})</span
+                                >
+                            </div>
+                            <button
+                                (click)="
+                                    removeFieldFromConditional(
+                                        conditionalInput,
+                                        fieldIndex
+                                    )
+                                "
+                                class="text-gray-400 hover:text-red-600 transition-colors"
+                                type="button"
+                            >
+                                <mat-icon class="text-sm">close</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden container for available fields drag list -->
+    <div
+        #availableFieldsList="cdkDropList"
+        cdkDropList
+        [cdkDropListData]="availableFields"
+        class="hidden"
+    ></div>
+
+    <!-- Add Conditional Input Button (at bottom) -->
+    <div class="mt-4">
+        <button
+            *ngIf="canAddMoreConditionalInputs()"
+            (click)="addConditionalInput()"
+            class="w-full py-2 px-4 bg-gray-100 text-gray-700 text-sm rounded-lg hover:bg-gray-200 transition-colors border border-gray-300"
+            type="button"
+        >
+            Click to add conditional input
+        </button>
+        <div
+            *ngIf="!canAddMoreConditionalInputs()"
+            class="text-center text-gray-500 text-xs py-2"
+        >
+            All options have been used for conditional inputs
+        </div>
+    </div>
+</div>

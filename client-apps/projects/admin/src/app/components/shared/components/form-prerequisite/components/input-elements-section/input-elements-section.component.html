@@ -1,0 +1,66 @@
+<div class="bg-white border-r border-gray-200 p-4 rounded-lg">
+    <div class="mb-4">
+        <div
+            class="flex items-center justify-between mb-3 cursor-pointer"
+            (click)="onToggleExpanded()"
+        >
+            <h3 class="font-medium text-gray-900">Input Elements</h3>
+            <mat-icon class="text-gray-400">
+                {{ isExpanded ? 'expand_less' : 'expand_more' }}
+            </mat-icon>
+        </div>
+    </div>
+
+    <div *ngIf="isExpanded" class="max-h-[400px] overflow-y-auto">
+        <!-- Skeleton Loading -->
+        <ng-container *ngIf="loading; else loadedTemplates">
+            <div class="space-y-2 animate-pulse">
+                <div
+                    class="h-10 bg-gray-200 rounded-lg"
+                    *ngFor="
+                        let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+                    "
+                ></div>
+            </div>
+        </ng-container>
+
+        <!-- Actual Templates -->
+        <ng-template #loadedTemplates>
+            <div
+                class="space-y-1 custom-scrollbar"
+                cdkDropList
+                id="field-templates"
+                [cdkDropListData]="fieldTemplates"
+                cdkDropListSortingDisabled
+                [cdkDropListConnectedTo]="['form-builder']"
+            >
+                <div
+                    *ngFor="let template of fieldTemplates"
+                    cdkDrag
+                    [cdkDragData]="template"
+                    class="flex items-center gap-3 p-3 rounded-lg border border-ui-light hover:bg-gray-100 cursor-default transition-colors"
+                >
+                    <div class="text-body-default">
+                        <mat-icon
+                            [ngStyle]="
+                                template.icon === 'attachment'
+                                    ? { transform: 'rotate(135deg)' }
+                                    : {}
+                            "
+                        >
+                            {{ template.icon }}
+                        </mat-icon>
+                    </div>
+
+                    <span class="text-sm text-link-muted flex-1">{{
+                        template.label
+                    }}</span>
+
+                    <mat-icon cdkDragHandle class="text-light-gray cursor-move">
+                        drag_indicator
+                    </mat-icon>
+                </div>
+            </div>
+        </ng-template>
+    </div>
+</div>

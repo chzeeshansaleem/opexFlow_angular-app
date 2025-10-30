@@ -1,0 +1,48 @@
+<!-- Backdrop -->
+<div
+    class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
+    (click)="handleBackdropClick()"
+>
+    <!-- Modal Box -->
+    <div
+        class="rounded-lg shadow-lg p-4 relative flex flex-col"
+        [ngClass]="[width, height, background]"
+        (click)="$event.stopPropagation()"
+    >
+        <!-- Header -->
+        <div class="flex justify-center items-center px-4 py-2 relative">
+            <h2 class="text-lg font-semibold text-center flex-1">
+                {{ title }}
+            </h2>
+            <button
+                *ngIf="showClose"
+                (click)="close()"
+                class="absolute right-4 text-gray-500 hover:text-gray-800 text-xl leading-none"
+                aria-label="Close modal"
+            >
+                ×
+            </button>
+        </div>
+
+        <!-- Body (Scrollable if content overflows) -->
+        <div class="p-4 overflow-y-auto flex-1">
+            <ng-content></ng-content>
+        </div>
+
+        <!-- Footer -->
+        <div *ngIf="showFooter" class="px-4 py-2 flex gap-3">
+            <button
+                class="w-full px-4 py-2 text-sm rounded text-ui-primary border border-ui-primary hover:bg-gray-200"
+                (click)="close()"
+            >
+                {{ cancelText }}
+            </button>
+            <button
+                class="w-full px-4 py-2 text-sm rounded bg-ui-primary text-white hover:bg-blue-700"
+                (click)="onConfirm.emit(true)"
+            >
+                {{ confirmText }}
+            </button>
+        </div>
+    </div>
+</div>

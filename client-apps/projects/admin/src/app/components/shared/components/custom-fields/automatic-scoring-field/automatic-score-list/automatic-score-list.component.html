@@ -1,0 +1,87 @@
+<div class="bg-white border border-gray-200 rounded-lg p-4 score-item">
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+            <mat-icon cdkDragHandle class="drag-handle text-light-gray"
+                >drag_indicator</mat-icon
+            >
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button class="delete-button" (click)="onRemove()">
+                <mat-icon class="text-lg text-light-gray">delete</mat-icon>
+            </button>
+            <button class="text-light-gray hover:text-gray-600">
+                <mat-icon class="text-lg text-light-gray">more_vert</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Instructions Field -->
+    <div class="mb-4">
+        <textarea
+            [value]="instructions"
+            (input)="onInstructionsChange($any($event.target).value)"
+            class="instructions-textarea"
+            placeholder="Enter instructions for this scoring criterion..."
+        ></textarea>
+    </div>
+
+    <!-- Dynamic Score Options -->
+    <div class="space-y-3">
+        <div
+            *ngFor="let option of scoringOptions; let i = index"
+            class="option-row"
+        >
+            <!-- Checkbox -->
+            <mat-checkbox
+                [checked]="option.checked"
+                (change)="onOptionChange(i, $event.checked, option.score)"
+                color="text-ui-primary"
+                class="flex-shrink-0 scale-90"
+            ></mat-checkbox>
+
+            <!-- Option Label Input -->
+            <input
+                type="text"
+                [value]="option.label"
+                (input)="onOptionLabelChange(i, $any($event.target).value)"
+                class="option-label-input"
+                placeholder="Option label"
+            />
+
+            <!-- Score Input -->
+            <input
+                type="number"
+                [value]="option.score !== null ? option.score : ''"
+                (input)="onScoreInputChange(i, $event)"
+                [disabled]="!option.checked"
+                class="option-score-input"
+                placeholder="Assignee Score"
+            />
+
+            <!-- Remove Option Button (only show if more than 1 option) -->
+
+            <button
+                *ngIf="scoringOptions.length > 1"
+                (click)="removeOption(i)"
+                title="Remove option"
+                class="delete-button"
+                (click)="onRemove()"
+            >
+                <mat-icon class="text-lg text-light-gray">delete</mat-icon>
+            </button>
+        </div>
+
+        <!-- Add New Option Button -->
+        <div class="mt-3">
+            <button
+                (click)="addNewOption()"
+                class="add-option-button flex items-center gap-1 text-ui-primary"
+            >
+                <mat-icon class="text-sm text-ui-primary">add_circle</mat-icon>
+                Add Option
+            </button>
+        </div>
+    </div>
+</div>

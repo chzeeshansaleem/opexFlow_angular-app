@@ -1,0 +1,163 @@
+<!-- Click area to open modal - only show if no existing guides -->
+<div
+    *ngIf="!hasExistingGuides"
+    class="w-full border-2 border-dashed border-gray-300 rounded px-4 py-6 text-center text-sm text-gray-500 cursor-pointer hover:bg-gray-50"
+    (click)="openModal()"
+>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="mx-auto h-6 w-6 mb-2 text-gray-400"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+    >
+        <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 4v16m8-8H4"
+        />
+    </svg>
+    Click to upload guide
+</div>
+
+<!-- Modal -->
+<app-modal-wrapper
+    *ngIf="isModalOpen"
+    [title]="'Upload Guide'"
+    [width]="'w-[496px]'"
+    [height]="'h-[636px]'"
+    [background]="'bg-white'"
+    [confirmText]="'Add new guide'"
+    (closeModal)="closeModal()"
+    (onConfirm)="addFiles($event)"
+>
+    <div class="space-y-4">
+        <!-- Toggle -->
+        <!-- Wrapper with fixed height -->
+        <div class="flex items-center h-12 bg-gray-100 rounded-md w-full px-1">
+            <!-- Inner toggle group -->
+            <div
+                class="inline-flex rounded-md overflow-hidden bg-gray-100 h-10 w-full"
+            >
+                <button
+                    (click)="selectMode(false)"
+                    [ngClass]="[
+                        !isUploadMode
+                            ? 'bg-white text-gray-900 font-medium rounded-md text-body-dark'
+                            : 'bg-gray-100 text-link-muted ',
+                        'px-4 text-sm w-1/2 transition-colors focus:outline-none ',
+                    ]"
+                >
+                    Use external link
+                </button>
+                <button
+                    (click)="selectMode(true)"
+                    [ngClass]="[
+                        isUploadMode
+                            ? 'bg-white text-gray-900 font-medium rounded-md text-body-dark'
+                            : 'bg-gray-100  text-link-muted',
+                        'px-4 text-sm w-1/2 transition-colors focus:outline-none',
+                    ]"
+                >
+                    Upload file
+                </button>
+            </div>
+        </div>
+
+        <!-- Common Fields -->
+        <div class="space-y-2">
+            <label class="block text-sm font-medium text-body-dark"
+                >Guide name</label
+            >
+            <input
+                type="text"
+                placeholder="Enter guide name"
+                class="w-full border border-ui-light rounded px-3 py-2 text-sm text-gray-600 bg-inner-modal"
+            />
+
+            <label class="block text-sm font-medium text-body-dark"
+                >Guide version</label
+            >
+            <input
+                type="text"
+                placeholder="Enter guide version"
+                class="w-full border border-ui-light rounded px-3 py-2 text-sm text-gray-600 bg-inner-modal"
+            />
+
+            <label class="block text-sm font-medium text-body-dark"
+                >Select procedure</label
+            >
+            <select
+                class="w-full border border-ui-light rounded px-3 py-2 text-sm text-gray-600 bg-inner-modal"
+            >
+                <option disabled selected>
+                    Select workflow or procedures for the guide
+                </option>
+                <option>Idea manger</option>
+
+                <option>Opex 6 heads</option>
+
+                <option>procedures for the guide</option>
+            </select>
+        </div>
+
+        <!-- Upload file section -->
+        <div *ngIf="isUploadMode" class="space-y-2">
+            <label class="block text-sm font-medium text-body-dark"
+                >Upload Guide
+                <span class="text-xs text-gray-400">(100mb Limit)</span></label
+            >
+
+            <div
+                class="border-2 border-dashed border-ui-light rounded px-4 py-6 text-center text-sm text-gray-500 cursor-pointer"
+            >
+                <input
+                    type="file"
+                    (change)="handleFileChange($event)"
+                    class="hidden bg-inner-modal"
+                    #fileInput
+                />
+                <div (click)="fileInput.click()">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="mx-auto h-6 w-6 text-gray-400 mb-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M12 4v16m8-8H4"
+                        />
+                    </svg>
+                    Drag and drop file here
+                </div>
+            </div>
+
+            <!-- Uploaded File Previews -->
+            <div class="flex flex-wrap gap-3 mt-4">
+                <app-files-preview
+                    [files]="uploadedFiles"
+                    (removeFile)="removeFile($event)"
+                >
+                </app-files-preview>
+            </div>
+        </div>
+
+        <!-- External Link Section -->
+        <div *ngIf="!isUploadMode" class="space-y-2">
+            <label class="block text-sm font-medium text-body-dark"
+                >External link</label
+            >
+            <input
+                [(ngModel)]="externalLink"
+                type="text"
+                placeholder="Paste external link"
+                class="w-full border rounded border-ui-light px-3 py-2 text-sm text-gray-600 bg-inner-modal"
+            />
+        </div>
+    </div>
+</app-modal-wrapper>

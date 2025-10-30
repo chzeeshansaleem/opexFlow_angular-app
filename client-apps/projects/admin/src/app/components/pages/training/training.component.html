@@ -1,0 +1,214 @@
+<!-- Trainings.component.html -->
+<div [ngClass]="{ 'bg-gray-100': taskCards.length > 0 }">
+    <!-- Empty State - Full Viewport Height -->
+    <div
+        *ngIf="taskCards.length === 0"
+        class="flex flex-col items-center justify-center min-h-screen text-center"
+    >
+        <p class="text-gray-600 text-base mb-6">
+            Build step by step tasks that your operators can complete. Click the
+            button to add tasks.
+        </p>
+        <button
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors"
+            (click)="navigateToTrainingForm()"
+        >
+            Add Training
+        </button>
+    </div>
+    <div
+        *ngIf="taskCards.length > 0"
+        class="flex flex-col lg:flex-row w-full h-full bg-gray-100 p-4 gap-4"
+    >
+        <!-- Left Column (Task Cards) -->
+        <!-- Scrollable Left Panel -->
+        <div
+            class="w-full lg:w-[294px] space-y-4 flex flex-col h-full px-4 sm:px-0"
+        >
+            <!-- Create Task Button -->
+            <button
+                class="w-full bg-ui-primary text-white py-2 rounded-lg text-sm font-semibold"
+                (click)="navigateToTrainingForm()"
+            >
+                Create Training
+            </button>
+
+            <!-- Scrollable Card List -->
+            <div
+                class="overflow-y-auto flex-1 pr-1 custom-scroll max-h-[calc(100vh-150px)]"
+            >
+                <app-task-card
+                    [taskCards]="taskCards"
+                    [activeMenuId]="activeMenuId"
+                    [menuOptions]="menuOptions"
+                    [toggleMenu]="toggleMenu"
+                    [procedureId]="''"
+                ></app-task-card>
+            </div>
+        </div>
+
+        <!-- Right Column (Table) -->
+        <!-- Right Section Wrapper (Table Side) -->
+        <div
+            class="w-full lg:w-[962px] flex flex-col items-center text-body-default"
+        >
+            <!-- Inner White Container -->
+            <div
+                class="w-[914px] bg-white rounded-lg shadow border border-ui-light p-4 space-y-4"
+            >
+                <!-- Search + Team -->
+                <div
+                    class="flex flex-col sm:flex-row justify-between items-center gap-4"
+                >
+                    <!-- Search Input -->
+                    <div class="relative w-full sm:w-2/3">
+                        <input
+                            type="text"
+                            placeholder="Search"
+                            [(ngModel)]="searchText"
+                            class="w-full pl-10 pr-4 py-2 text-sm rounded-md bg-chip-user text-link-muted focus:outline-none"
+                        />
+
+                        <span class="absolute left-3 top-2.5 text-link-muted">
+                            <svg
+                                class="w-4 h-4"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Responsive Table Container -->
+                <div class="w-full border border-ui-light rounded-lg">
+                    <table class="min-w-[700px] overflow-x-auto w-full text-sm">
+                        <thead
+                            class="text-left text-gray-500 border-b border-ui-light"
+                        >
+                            <tr>
+                                <th class="py-2 px-2 whitespace-nowrap">
+                                    Name
+                                </th>
+                                <th class="py-2 px-2 whitespace-nowrap">
+                                    Completion %
+                                </th>
+                                <th class="py-2 px-2 whitespace-nowrap">
+                                    Fire Safety 10%
+                                </th>
+                                <th class="py-2 px-2 whitespace-nowrap">
+                                    Plant Inspection 20%
+                                </th>
+                                <th class="py-2 px-2 whitespace-nowrap">
+                                    Environment 30%
+                                </th>
+                                <th class="py-2 px-2 whitespace-nowrap">
+                                    Hygiene Routine 10%
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                *ngFor="let row of filteredTaskRows"
+                                class="border-b border-ui-light"
+                            >
+                                <!-- Name and Email -->
+                                <td class="py-2 px-2">
+                                    <div
+                                        class="font-medium text-body-default text-sm"
+                                    >
+                                        {{ row.name }}
+                                    </div>
+                                    <div class="text-xs text-link-muted">
+                                        {{ row.email }}
+                                    </div>
+                                </td>
+
+                                <!-- Completion Progress -->
+                                <td class="py-2 px-2 w-48 whitespace-nowrap">
+                                    <div
+                                        class="flex flex-col items-center gap-1"
+                                    >
+                                        <!-- Progress Bar -->
+                                        <div
+                                            class="w-full h-2 bg-gray-200 rounded"
+                                        >
+                                            <div
+                                                class="h-2 bg-ui-primary rounded"
+                                                [style.width.%]="row.completion"
+                                            ></div>
+                                        </div>
+
+                                        <!-- Centered Percentage -->
+                                        <div
+                                            class="text-xs font-medium text-black"
+                                        >
+                                            {{ row.completion }}%
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <!-- Status Icons -->
+                                <td class="py-2 px-2 whitespace-nowrap">
+                                    <div
+                                        [ngClass]="
+                                            statusIconClass(row.fireSafety)
+                                        "
+                                        class="w-8 h-8 rounded-full flex items-center justify-center"
+                                    >
+                                        <span class="text-white text-sm">{{
+                                            getStatusIcon(row.fireSafety)
+                                        }}</span>
+                                    </div>
+                                </td>
+                                <td class="py-2 px-2 whitespace-nowrap">
+                                    <div
+                                        [ngClass]="
+                                            statusIconClass(row.plantInspection)
+                                        "
+                                        class="w-8 h-8 rounded-full flex items-center justify-center"
+                                    >
+                                        <span class="text-white text-sm">{{
+                                            getStatusIcon(row.plantInspection)
+                                        }}</span>
+                                    </div>
+                                </td>
+                                <td class="py-2 px-2 whitespace-nowrap">
+                                    <div
+                                        [ngClass]="
+                                            statusIconClass(row.environment)
+                                        "
+                                        class="w-8 h-8 rounded-full flex items-center justify-center"
+                                    >
+                                        <span class="text-white text-sm">{{
+                                            getStatusIcon(row.environment)
+                                        }}</span>
+                                    </div>
+                                </td>
+                                <td class="py-2 px-2 whitespace-nowrap">
+                                    <div
+                                        [ngClass]="
+                                            statusIconClass(row.hygieneRoutine)
+                                        "
+                                        class="w-8 h-8 rounded-full flex items-center justify-center"
+                                    >
+                                        <span class="text-white text-sm">{{
+                                            getStatusIcon(row.hygieneRoutine)
+                                        }}</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

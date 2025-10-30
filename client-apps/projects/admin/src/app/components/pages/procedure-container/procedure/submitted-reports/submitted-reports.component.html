@@ -1,0 +1,154 @@
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-3">
+    <div class="relative mb-4">
+        <div
+            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+        >
+            <svg
+                class="h-5 w-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+            </svg>
+        </div>
+        <input
+            type="text"
+            [(ngModel)]="searchText"
+            placeholder="Search"
+            class="block w-full pl-10 pr-3 py-2 bg-chip-user rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-link-muted"
+        />
+    </div>
+
+    <!-- Active Filter Tags -->
+    <div class="flex flex-wrap gap-2 mb-4">
+        <span
+            *ngFor="let filter of activeFilters"
+            class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-chip-tag h-[30px] text-body-default cursor-pointer"
+            (click)="openModal(filter)"
+        >
+            <img
+                [src]="'/icons/' + getIconName(filter.type) + '.svg'"
+                class="w-4 h-4 mr-2"
+                alt="{{ filter.label }} icon"
+            />
+            {{ filter.label }}
+        </span>
+    </div>
+</div>
+
+<div
+    class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-3"
+    *ngFor="let activity of activities"
+>
+    <!-- Activity Feed -->
+    <div class="space-y-4">
+        <div class="flex p-4">
+            <!-- Left Column (Avatar + PDF Icon) -->
+            <div class="flex flex-col items-center space-y-3 mr-4">
+                <!-- Avatar -->
+                <div
+                    class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium text-white"
+                    [style.background-color]="activity.userColor"
+                >
+                    {{ activity.userInitials }}
+                </div>
+
+                <!-- PDF Icon -->
+                <div
+                    class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600"
+                >
+                    <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="flex-1 min-w-0 flex flex-col justify-start">
+                <!-- Top: User + Action -->
+                <div>
+                    <p class="text-sm font-medium text-body-default">
+                        {{ activity.user }} {{ activity.action }}
+                    </p>
+                    <p class="text-xs text-link-muted">{{ activity.date }}</p>
+                </div>
+
+                <!-- Divider Line -->
+                <hr class="my-3 border-ui-dark" />
+
+                <!-- Bottom: Status and Steps -->
+                <div>
+                    <p class="text-sm font-semibold text-body-default">
+                        {{ activity.status }}
+                    </p>
+                    <p class="text-xs text-link-muted mt-1">
+                        {{ activity.steps }} Steps
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Unified Modal Wrapper -->
+<app-modal-wrapper
+    *ngIf="isModalOpen && selectedFilter"
+    [title]="modalTitle"
+    [width]="'w-[596px]'"
+    [height]="getModalHeight(selectedFilter.type)"
+    [background]="'bg-white'"
+    [confirmText]="getConfirmText(selectedFilter.type)"
+    (closeModal)="closeModal()"
+>
+    <!-- Render based on selected type -->
+    <ng-container [ngSwitch]="selectedFilter.type">
+        <!-- Date -->
+        <app-date-range *ngSwitchCase="'date'"></app-date-range>
+
+        <!-- Event Type -->
+        <app-event-type
+            *ngSwitchCase="'event'"
+            [filterOptions]="currentFilterOptions"
+            [placeholder]="searchPlaceholder"
+            [defaultFilter]="defaultFilter"
+            (searchChange)="onSearchChange($event)"
+        >
+        </app-event-type>
+
+        <!-- Collaborators -->
+        <app-collaborators-teams
+            *ngSwitchCase="'collaborator'"
+            [items]="collaborators"
+            mode="collaborators"
+            placeholder="Search collaborators"
+            (selectionChange)="onCollaboratorsChange($event)"
+        >
+        </app-collaborators-teams>
+
+        <!-- Teams -->
+        <app-collaborators-teams
+            *ngSwitchCase="'team'"
+            [items]="groups"
+            mode="groups"
+            placeholder="Search teams"
+            (selectionChange)="onCollaboratorsChange($event)"
+        >
+        </app-collaborators-teams>
+    </ng-container>
+</app-modal-wrapper>

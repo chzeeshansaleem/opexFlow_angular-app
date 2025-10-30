@@ -1,0 +1,102 @@
+<div class="shared-gallery-field" *ngIf="isGalleryField(field)">
+    <!-- Instruction/Question Input -->
+    <div class="instruction-section">
+        <input
+            type="text"
+            [value]="field.instruction || ''"
+            (input)="onInstructionChange($event)"
+            placeholder="Enter instruction/question here"
+            class="instruction-input"
+        />
+    </div>
+
+    <!-- Description Input (shown when addDescription is true) -->
+    <div class="description-section" *ngIf="field.addDescription">
+        <input
+            type="text"
+            [value]="field.description || ''"
+            (input)="onDescriptionChange($event)"
+            placeholder="Add description here"
+            class="description-input"
+        />
+    </div>
+
+    <!-- Options Section -->
+    <div class="options-section">
+        <div
+            class="option-row"
+            *ngFor="
+                let option of getOptions();
+                trackBy: trackByOption;
+                let i = index
+            "
+        >
+            <!-- Text Option Input -->
+            <div class="text-option-container">
+                <input
+                    type="text"
+                    [value]="option.text"
+                    (input)="onOptionTextChange(option, $event)"
+                    [placeholder]="'Enter Option ' + (i + 1)"
+                    class="text-option-input"
+                />
+            </div>
+
+            <!-- Image Upload Area -->
+            <div class="image-upload-container">
+                <!-- Before Upload -->
+                <div class="upload-zone" *ngIf="!option.imageUrl">
+                    <input
+                        type="file"
+                        [id]="'file-' + option.id"
+                        accept="image/*"
+                        (change)="onFileSelected($event, option)"
+                        class="file-input"
+                    />
+                    <label [for]="'file-' + option.id" class="upload-label">
+                        <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                        <span class="upload-text"
+                            >Click or drop icon/image here</span
+                        >
+                    </label>
+                </div>
+
+                <!-- After Upload -->
+                <div class="image-preview" *ngIf="option.imageUrl">
+                    <div class="image-container">
+                        <img
+                            [src]="option.imageUrl"
+                            [alt]="option.imageTitle"
+                            class="preview-image"
+                        />
+                        <button
+                            type="button"
+                            class="text-red-600 remove-image-btn"
+                            (click)="removeImage(option)"
+                            mat-icon-button
+                        >
+                            <mat-icon class="">close</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remove Option Button -->
+            <button
+                type="button"
+                class="remove-option-btn"
+                (click)="removeOption(option.id)"
+                mat-icon-button
+            >
+                <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add New Option Button -->
+    <div class="add-option-section">
+        <button type="button" class="add-option-btn" (click)="addNewOption()">
+            Click to add new option/image entry
+        </button>
+    </div>
+</div>

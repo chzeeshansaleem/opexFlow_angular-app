@@ -1,0 +1,67 @@
+<div class="bg-white border-gray-100 w-full">
+    <!-- Header -->
+    <div class="p-4 lg:p-6 w-full">
+        <h1 class="text-lg lg:text-xl font-semibold text-gray-900">
+            Create {{ formType }}
+        </h1>
+    </div>
+
+    <!-- Scrollable Step Navigation -->
+    <div class="bg-gray-100 px-4 lg:px-6 py-4 w-full">
+        <div
+            class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full"
+        >
+            <!-- Steps Container -->
+            <div
+                class="flex items-center gap-2 sm:gap-3 lg:gap-4 text-sm font-medium overflow-x-auto whitespace-nowrap pb-2 sm:pb-0 scrollbar-hide flex-1"
+            >
+                <ng-container *ngFor="let s of steps; let i = index">
+                    <div
+                        class="cursor-pointer flex-shrink-0 transition-all duration-200"
+                        [ngClass]="getStepWidthClass()"
+                        (click)="selectStep(s)"
+                    >
+                        <!-- Step Number + Label -->
+                        <div class="flex justify-start items-center gap-2">
+                            <div
+                                class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200"
+                                [ngClass]="getStepStatusClass(s)"
+                            >
+                                <span
+                                    *ngIf="isCompleted(s)"
+                                    class="text-white text-xs"
+                                    >✓</span
+                                >
+                                <span *ngIf="!isCompleted(s)">{{ s }}</span>
+                            </div>
+
+                            <span
+                                class="text-xs lg:text-sm transition-colors duration-200"
+                                [ngClass]="getStepTextClass(s)"
+                            >
+                                {{ formType }}
+                                {{ stepLabels[s] || 'Step ' + s }}
+                            </span>
+                        </div>
+
+                        <!-- Bottom Border -->
+                        <div
+                            class="h-1 mt-1 rounded transition-all duration-200"
+                            [ngClass]="getStepBorderClass(s)"
+                        ></div>
+                    </div>
+                </ng-container>
+            </div>
+
+            <!-- Preview Button -->
+            <button
+                class="shrink-0 border border-ui-primary text-ui-primary px-3 lg:px-4 py-1.5 lg:py-2 rounded text-xs lg:text-sm flex items-center gap-2 hover:bg-ui-primary hover:text-white transition-colors duration-200"
+                (click)="preview()"
+            >
+                <mat-icon class="text-sm lg:text-base">visibility</mat-icon>
+                <span class="hidden sm:inline">{{ formType }} Preview</span>
+                <span class="sm:hidden">Preview</span>
+            </button>
+        </div>
+    </div>
+</div>

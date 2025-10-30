@@ -1,0 +1,31 @@
+<app-form-creation-navigation
+    [steps]="[1, 2, 3]"
+    [currentStep]="currentStep"
+    [formType]="'Training'"
+    [formRoute]="'training-form'"
+    [stepLabels]="stepLabels"
+    (stepChanged)="onStepChanged($event)"
+    (previewClicked)="onPreviewClicked()"
+></app-form-creation-navigation>
+
+<div class="min-h-screen bg-gray-100">
+    <div class="max-w-7xl mx-auto p-4 lg:p-6">
+        <!-- Main Content Container -->
+        <div class="min-h-[calc(100vh-200px)]">
+            <!-- Router Outlet for Step Content -->
+            <div class="p-4 lg:p-6">
+                <router-outlet></router-outlet>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="lg:p-6">
+                <app-form-footer-buttons
+                    [saveLabel]="'Save to draft'"
+                    [continueLabel]="'Continue →'"
+                    (save)="saveDraft()"
+                    (continue)="continue()"
+                ></app-form-footer-buttons>
+            </div>
+        </div>
+    </div>
+</div>

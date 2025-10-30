@@ -1,0 +1,66 @@
+<!-- Full Width Responsive Wrapper -->
+<div class="p-4 bg-white">
+    <h2 class="text-lg font-semibold text-gray-900">Notifications</h2>
+</div>
+<div class="bg-gray-100 py-6">
+    <div class="w-full px-4 sm:px-6 lg:px-8">
+        <!-- Max Width Container (1296px max) -->
+        <div class="max-w-[1296px] mx-auto bg-white rounded-lg">
+            <!-- Scrollable Notification List -->
+            <div
+                class="divide-y divide-gray-100 max-h-[500px] overflow-y-auto custom-scroll"
+            >
+                <div
+                    *ngFor="let notification of notifications"
+                    class="p-4 hover:bg-gray-50 transition-colors duration-150"
+                >
+                    <div class="flex items-start space-x-3">
+                        <!-- Avatar -->
+                        <div class="flex-shrink-0">
+                            <div
+                                class="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm"
+                                [ngClass]="getAvatarClass(notification.avatar)"
+                            >
+                                {{ notification.avatar }}
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm">
+                                <span class="font-medium text-body-default">
+                                    {{
+                                        notification.isMe
+                                            ? 'You'
+                                            : notification.name
+                                    }}
+                                </span>
+                                <span class="text-link-muted ml-1">
+                                    {{ getActivityText(notification) }}
+                                </span>
+                                <span
+                                    *ngIf="notification.linkText"
+                                    class="text-ui-primary hover:text-blue-800 cursor-pointer ml-1"
+                                >
+                                    {{ notification.linkText }}
+                                </span>
+                                <span
+                                    *ngIf="
+                                        notification.taskName &&
+                                        !notification.linkText
+                                    "
+                                    class="text-link-muted ml-1"
+                                >
+                                    {{ notification.taskName }}
+                                </span>
+                            </div>
+                            <div class="text-xs text-light-gray mt-1">
+                                {{ notification.date }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

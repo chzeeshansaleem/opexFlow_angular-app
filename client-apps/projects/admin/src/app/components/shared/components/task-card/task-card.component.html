@@ -1,0 +1,58 @@
+<ng-container *ngFor="let task of taskCards">
+    <div
+        class="bg-white border border-ui-grey rounded-lg shadow-sm p mb-4 w-full max-w-sm mx-auto"
+    >
+        <!-- Status Chip -->
+        <div class="mb-2 ml-1 mt-1">
+            <app-status-badge [status]="getStatusForBadge(task)"></app-status-badge>
+        </div>
+
+        <!-- Card Body -->
+        <div class="flex flex-col justify-between h-[190px]">
+            <!-- Title -->
+            <div class="flex-1 flex items-center justify-center text-center">
+                <div
+                    class="text-sm font-semibold text-body-default px-4 break-words"
+                    (click)="onTaskCardClick(task)"
+                >
+                    {{ getTaskTitle(task) }}
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div
+                class="border-t border-ui-grey p-2 mt-2 px-2 flex items-center justify-between min-h-[32px]"
+            >
+                <!-- Left Text -->
+                <div class="text-xs text-link-muted leading-tight">
+                    Last updated {{ getLastUpdated(task) }}
+                </div>
+
+                <!-- Right Menu -->
+                <div class="relative flex items-center">
+                    <button
+                        (click)="toggleMenu(task.id)"
+                        class="text-link-muted text-sm leading-none"
+                    >
+                        ...
+                    </button>
+
+                    <!-- Dropdown -->
+                    <div
+                        *ngIf="activeMenuId === task.id"
+                        class="absolute top-full right-0 mt-2 w-32 bg-white border shadow rounded-md text-xs z-10"
+                    >
+                        <button
+                            *ngFor="let option of menuOptions"
+                            class="block w-full px-3 py-1.5 hover:bg-gray-100 text-left text-gray-700"
+                            [ngClass]="{ 'text-red-500': option === 'Delete' }"
+                            (click)="onMenuOptionClick(option, task)"
+                        >
+                            {{ option }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>

@@ -1,0 +1,619 @@
+<div class="flex flex-col lg:flex-row h-full">
+    <!-- Left Sidebar -->
+    <div
+        class="w-full lg:w-80 p-4 lg:border-gray-200 flex flex-col h-full left-sidebar"
+    >
+        <div class="mb-4 flex-shrink-0">
+            <!-- Search Bar for Procedures/Tasks -->
+            <div class="relative">
+                <div
+                    class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                >
+                    <mat-icon class="text-gray-400">search</mat-icon>
+                </div>
+                <input
+                    type="text"
+                    [(ngModel)]="searchQuery"
+                    (input)="onSearchInput($event)"
+                    placeholder="Search"
+                    class="w-full pl-10 pr-4 py-3 border border-ui-grey bg-surface-subtle rounded-lg focus:outline-none text-sm"
+                />
+                <div
+                    *ngIf="searchQuery"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                >
+                    <button
+                        (click)="clearSearch()"
+                        class="text-gray-400 hover:text-gray-600"
+                    >
+                        <mat-icon class="text-sm">close</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Sections Container -->
+        <div class="flex-1 overflow-y-auto space-y-4">
+            <!-- Input Elements Section -->
+            <div class="flex-shrink-0">
+                <div class="bg-white border-r border-gray-200 p-4 rounded-lg">
+                    <div class="mb-4">
+                        <div
+                            class="flex items-center justify-between mb-3 cursor-pointer"
+                            (click)="onInputElementsToggle()"
+                        >
+                            <h3 class="font-medium text-gray-900">
+                                Input Elements
+                            </h3>
+                            <mat-icon class="text-gray-400">
+                                {{
+                                    isInputElementsExpanded
+                                        ? 'expand_less'
+                                        : 'expand_more'
+                                }}
+                            </mat-icon>
+                        </div>
+                    </div>
+
+                    <div
+                        *ngIf="isInputElementsExpanded"
+                        class="max-h-[400px] overflow-y-auto"
+                    >
+                        <!-- Skeleton Loading -->
+                        <ng-container *ngIf="loading; else loadedElements">
+                            <div class="space-y-2 animate-pulse">
+                                <div
+                                    class="h-10 bg-gray-200 rounded-lg"
+                                    *ngFor="
+                                        let i of [
+                                            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+                                            12, 13, 14,
+                                        ]
+                                    "
+                                ></div>
+                            </div>
+                        </ng-container>
+
+                        <!-- Actual Templates -->
+                        <ng-template #loadedElements>
+                            <div
+                                class="space-y-1 custom-scrollbar"
+                                cdkDropList
+                                id="content-field-templates"
+                                [cdkDropListData]="fieldTemplates"
+                                cdkDropListSortingDisabled
+                                [cdkDropListConnectedTo]="['content-builder']"
+                            >
+                                <div
+                                    *ngFor="let template of fieldTemplates"
+                                    cdkDrag
+                                    [cdkDragData]="template"
+                                    class="flex items-center gap-3 p-3 rounded-lg border border-ui-light hover:bg-gray-100 cursor-default transition-colors"
+                                >
+                                    <div class="text-body-default">
+                                        <mat-icon
+                                            [ngStyle]="
+                                                template.icon === 'attachment'
+                                                    ? {
+                                                          transform:
+                                                              'rotate(135deg)',
+                                                      }
+                                                    : {}
+                                            "
+                                        >
+                                            {{ template.icon }}
+                                        </mat-icon>
+                                    </div>
+
+                                    <span
+                                        class="text-sm text-link-muted flex-1"
+                                        >{{ template.label }}</span
+                                    >
+
+                                    <mat-icon
+                                        cdkDragHandle
+                                        class="text-light-gray cursor-move"
+                                    >
+                                        drag_indicator
+                                    </mat-icon>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Procedures/Task Section -->
+            <div class="flex-shrink-0">
+                <div class="bg-white border-r border-gray-200 p-4 rounded-lg">
+                    <div class="mb-4">
+                        <div
+                            class="flex items-center justify-between mb-3 cursor-pointer"
+                            (click)="onProceduresTaskToggle()"
+                        >
+                            <h3 class="font-medium text-gray-900">
+                                Procedures/Task
+                            </h3>
+                            <mat-icon class="text-gray-400">
+                                {{
+                                    isProceduresTaskExpanded
+                                        ? 'expand_less'
+                                        : 'expand_more'
+                                }}
+                            </mat-icon>
+                        </div>
+                    </div>
+
+                    <div
+                        *ngIf="isProceduresTaskExpanded"
+                        class="max-h-[300px] overflow-y-auto"
+                    >
+                        <div
+                            class="space-y-1 custom-scrollbar"
+                            cdkDropList
+                            id="content-procedures-templates"
+                            [cdkDropListData]="filteredProcedureTemplates"
+                            cdkDropListSortingDisabled
+                            [cdkDropListConnectedTo]="['content-builder']"
+                        >
+                            <div
+                                *ngFor="
+                                    let procedure of filteredProcedureTemplates
+                                "
+                                cdkDrag
+                                [cdkDragData]="procedure"
+                                class="flex items-center gap-3 p-3 rounded-lg border border-ui-light hover:bg-gray-100 cursor-default transition-colors"
+                            >
+                                <div class="text-body-default">
+                                    <mat-icon>
+                                        {{ procedure.icon }}
+                                    </mat-icon>
+                                </div>
+
+                                <span class="text-sm text-blue-600 flex-1">{{
+                                    procedure.label
+                                }}</span>
+
+                                <mat-icon
+                                    cdkDragHandle
+                                    class="text-light-gray cursor-move"
+                                >
+                                    drag_indicator
+                                </mat-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Functionalities Section -->
+            <div class="flex-shrink-0">
+                <div class="bg-white border-r border-gray-200 p-4 rounded-lg">
+                    <div class="mb-4">
+                        <div
+                            class="flex items-center justify-between mb-3 cursor-pointer"
+                            (click)="onAdditionalFunctionalitiesToggle()"
+                        >
+                            <h3 class="font-medium text-gray-900">
+                                Additional Functionalities
+                            </h3>
+                            <mat-icon class="text-gray-400">
+                                {{
+                                    isAdditionalFunctionalitiesExpanded
+                                        ? 'expand_less'
+                                        : 'expand_more'
+                                }}
+                            </mat-icon>
+                        </div>
+                    </div>
+
+                    <div
+                        *ngIf="isAdditionalFunctionalitiesExpanded"
+                        class="max-h-[200px] overflow-y-auto"
+                    >
+                        <div
+                            class="space-y-1 custom-scrollbar"
+                            cdkDropList
+                            id="content-functionalities-templates"
+                            [cdkDropListData]="additionalFunctionalities"
+                            cdkDropListSortingDisabled
+                            [cdkDropListConnectedTo]="['content-builder']"
+                        >
+                            <div
+                                *ngFor="
+                                    let functionality of additionalFunctionalities
+                                "
+                                cdkDrag
+                                [cdkDragData]="functionality"
+                                class="flex items-center gap-3 p-3 rounded-lg border border-ui-light hover:bg-gray-100 cursor-default transition-colors"
+                            >
+                                <div class="text-body-default">
+                                    <mat-icon>
+                                        {{ functionality.icon }}
+                                    </mat-icon>
+                                </div>
+
+                                <span class="text-sm text-link-muted flex-1">{{
+                                    functionality.label
+                                }}</span>
+
+                                <mat-icon
+                                    cdkDragHandle
+                                    class="text-light-gray cursor-move"
+                                >
+                                    drag_indicator
+                                </mat-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 p-4 lg:p-6 min-h-0">
+        <div class="max-w-4xl mx-auto h-full">
+            <!-- Content Builder Area -->
+            <div
+                cdkDropList
+                id="content-builder"
+                [cdkDropListData]="formFields"
+                (cdkDropListDropped)="onDrop($event)"
+                [cdkDropListConnectedTo]="[
+                    'content-field-templates',
+                    'content-procedures-templates',
+                    'content-functionalities-templates',
+                ]"
+                class="min-h-96 p-4 lg:p-6 max-h-[50vh] lg:max-h-[100vh] overflow-y-auto pr-2 space-y-1 custom-scrollbar"
+            >
+                <div
+                    *ngIf="formFields.length === 0"
+                    class="text-center text-gray-500 py-12"
+                >
+                    <mat-icon class="text-6xl text-gray-300 mb-4"
+                        >add_circle_outline</mat-icon
+                    >
+                    <p class="text-lg">
+                        Drag fields from the left panel to build your content
+                    </p>
+                </div>
+
+                <!-- Rendered Form Fields -->
+                <div class="space-y-4">
+                    <div
+                        *ngFor="let field of formFields; let i = index"
+                        cdkDrag
+                        class="bg-white border border-field rounded-lg p-4 hover:shadow-sm transition-shadow"
+                    >
+                        <!-- Field Header with Controls -->
+                        <div
+                            class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 gap-2"
+                        >
+                            <!-- Left: Label and Type -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs text-body-default">{{
+                                    field.label
+                                }}</span>
+                                <span
+                                    class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded"
+                                    >{{ field.type }}</span
+                                >
+                                <!-- Media/Upload Toggle Header (only for file and gallery types) -->
+                                <div
+                                    *ngIf="field.type === 'file'"
+                                    class="flex items-center h-7 bg-gray-100 rounded-md px-1 w-full sm:w-auto"
+                                    style="max-width: 200px"
+                                >
+                                    <!-- Inner toggle group -->
+                                    <div
+                                        class="inline-flex rounded-md overflow-hidden bg-gray-100 h-6 w-full"
+                                    >
+                                        <button
+                                            (click)="selectMode(false, i)"
+                                            [ngClass]="[
+                                                !getFieldUploadMode(i)
+                                                    ? 'bg-white text-gray-900 font-medium rounded-md text-body-dark'
+                                                    : 'bg-gray-100 text-link-muted ',
+                                                'px-4 text-xs w-1/2 transition-colors focus:outline-none ',
+                                            ]"
+                                        >
+                                            Media size
+                                        </button>
+                                        <button
+                                            (click)="selectMode(true, i)"
+                                            [ngClass]="[
+                                                getFieldUploadMode(i)
+                                                    ? 'bg-white text-gray-900 font-medium rounded-md text-body-dark'
+                                                    : 'bg-gray-100  text-link-muted',
+                                                'px-4 text-xs w-1/2 transition-colors focus:outline-none',
+                                            ]"
+                                        >
+                                            Upload file
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Center: Drag Handle -->
+                            <mat-icon
+                                class="text-light-gray cursor-move rotate-90"
+                                cdkDragHandle
+                            >
+                                drag_indicator
+                            </mat-icon>
+
+                            <!-- Right: Delete + Dropdown -->
+                            <div
+                                class="flex items-center gap-2 relative"
+                                (clickOutside)="isDropdownOpen = false"
+                            >
+                                <!-- Delete Button -->
+                                <button
+                                    mat-icon-button
+                                    (click)="removeField(i)"
+                                    class="text-light-gray hover:text-red-600 flex items-center justify-center"
+                                >
+                                    <mat-icon class="text-light-gray"
+                                        >delete</mat-icon
+                                    >
+                                </button>
+
+                                <!-- Three Dots Button -->
+                                <button
+                                    mat-icon-button
+                                    (click)="openDropdown(i)"
+                                    class="text-light-gray hover:text-gray-700 flex items-center justify-center"
+                                >
+                                    <mat-icon class="text-light-gray"
+                                        >more_vert</mat-icon
+                                    >
+                                </button>
+
+                                <!-- Custom Dropdown -->
+                                <div
+                                    *ngIf="openDropdownIndex === i"
+                                    (clickOutside)="openDropdownIndex = null"
+                                    class="absolute right-0 top-full mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg z-menu p-2 space-y-2"
+                                >
+                                    <label
+                                        class="flex items-center gap-2 text-sm text-gray-800"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="field.required"
+                                            class="accent-blue-600"
+                                        />
+                                        Feedback required
+                                    </label>
+
+                                    <label
+                                        class="flex items-center gap-2 text-sm text-gray-800"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="field.addDescription"
+                                            class="accent-blue-600"
+                                        />
+                                        Add description
+                                    </label>
+
+                                    <button
+                                        (click)="attachGuide(field)"
+                                        class="text-left text-sm text-gray-800 hover:bg-gray-100 w-full px-2 py-1 rounded"
+                                    >
+                                        Attach guide
+                                    </button>
+
+                                    <button
+                                        (click)="duplicateField(i)"
+                                        class="text-left text-sm text-gray-800 hover:bg-gray-100 w-full px-2 py-1 rounded"
+                                    >
+                                        Duplicate
+                                    </button>
+
+                                    <label
+                                        class="flex items-center gap-2 text-sm text-gray-800"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="field.addIfStatement"
+                                            class="accent-blue-600"
+                                        />
+                                        Add If statement
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Field Preview -->
+                        <div class="bg-white p-3">
+                            <ng-container [ngSwitch]="field.type">
+                                <!-- Text Field -->
+                                <app-text-field
+                                    *ngSwitchCase="'text'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-text-field>
+
+                                <!-- Textarea Field -->
+                                <app-textarea-field
+                                    *ngSwitchCase="'textarea'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-textarea-field>
+
+                                <!-- Rich Text Field -->
+                                <app-rich-text-field
+                                    *ngSwitchCase="'richtext'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-rich-text-field>
+
+                                <!-- Number Field -->
+                                <app-number-field
+                                    *ngSwitchCase="'number'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-number-field>
+
+                                <!-- Dropdown Field -->
+                                <app-dropdown-field
+                                    *ngSwitchCase="'dropdown'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    [fieldTemplates]="fieldTemplates"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-dropdown-field>
+
+                                <!-- Radio Field -->
+                                <app-radio-field
+                                    *ngSwitchCase="'radio'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    [fieldTemplates]="fieldTemplates"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-radio-field>
+
+                                <!-- Checkbox Field -->
+                                <app-checkbox-field
+                                    *ngSwitchCase="'checkbox'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-checkbox-field>
+
+                                <!-- Date Field -->
+                                <app-date-field
+                                    *ngSwitchCase="'date'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-date-field>
+
+                                <!-- Time Field -->
+                                <app-time-field
+                                    *ngSwitchCase="'time'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-time-field>
+
+                                <!-- File Field -->
+                                <app-file-field
+                                    *ngSwitchCase="'file'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    [isUploadMode]="getFieldUploadMode(i)"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-file-field>
+
+                                <!-- Automatic Scoring Field -->
+                                <app-automatic-scoring-field
+                                    *ngSwitchCase="'automatic_scoring'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-automatic-scoring-field>
+
+                                <!-- Gallery Field -->
+                                <app-shared-gallery-field
+                                    *ngSwitchCase="'gallery'"
+                                    [field]="field"
+                                    [isEditing]="editingFieldIndex === i"
+                                    (fieldChange)="onFieldChange($event, i)"
+                                ></app-shared-gallery-field>
+
+                                <!-- Action Field -->
+                                <app-action-field-container
+                                    *ngSwitchCase="'action'"
+                                    [actions]="getFieldActions(field) || []"
+                                    (actionsChange)="
+                                        onActionFieldChange($event, i)
+                                    "
+                                ></app-action-field-container>
+                            </ng-container>
+                        </div>
+
+                        <!-- Guide Display Section -->
+                        <div class="mt-3">
+                            <!-- Show guides if they exist -->
+                            <div
+                                *ngIf="
+                                    fieldGuides[field.id] &&
+                                    fieldGuides[field.id].length > 0
+                                "
+                                class="p-3 rounded-lg"
+                            >
+                                <div class="space-y-3">
+                                    <div
+                                        *ngFor="
+                                            let guide of fieldGuides[field.id];
+                                            let guideIndex = index
+                                        "
+                                        class="p-2 rounded"
+                                    >
+                                        <!-- Guide Info -->
+
+                                        <!-- File Previews -->
+                                        <div
+                                            *ngIf="
+                                                guide.files &&
+                                                guide.files.length > 0
+                                            "
+                                            class="mt-2"
+                                        >
+                                            <app-files-preview
+                                                [files]="guide.files"
+                                                (removeFile)="
+                                                    removeGuideFile(
+                                                        field.id,
+                                                        guideIndex,
+                                                        $event
+                                                    )
+                                                "
+                                            ></app-files-preview>
+                                        </div>
+
+                                        <!-- External Link -->
+                                        <div
+                                            *ngIf="guide.externalLink"
+                                            class="mt-2"
+                                        >
+                                            <div
+                                                class="flex items-center gap-2"
+                                            >
+                                                <mat-icon
+                                                    class="text-xs text-blue-600"
+                                                    >link</mat-icon
+                                                >
+                                                <a
+                                                    [href]="guide.externalLink"
+                                                    target="_blank"
+                                                    class="text-xs text-blue-600 hover:text-blue-800 underline truncate"
+                                                >
+                                                    {{ guide.externalLink }}
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guide Upload Modal -->
+            <app-upload-guide
+                *ngIf="isGuideModalOpen"
+                [hasExistingGuides]="true"
+                (guideAdded)="onGuideAdded($event)"
+            ></app-upload-guide>
+        </div>
+    </div>
+</div>

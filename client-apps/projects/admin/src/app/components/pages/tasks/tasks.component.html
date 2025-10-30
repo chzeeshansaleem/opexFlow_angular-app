@@ -1,0 +1,181 @@
+<!-- tasks.component.html -->
+<div [ngClass]="{ 'bg-gray-100': taskCards.length > 0 }">
+    <!-- Loading State -->
+    <div
+        *ngIf="loading"
+        class="flex flex-col items-center justify-center min-h-screen text-center"
+    >
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
+        <p class="text-gray-600 text-base">Loading tasks...</p>
+    </div>
+
+    <!-- Empty State - Full Viewport Height -->
+    <div
+        *ngIf="!loading && taskCards.length === 0"
+        class="flex flex-col items-center justify-center min-h-screen text-center"
+    >
+        <p class="text-gray-600 text-base mb-6">
+            Build step by step tasks that your operators can complete. Click the
+            button to add tasks.
+        </p>
+        <button
+            class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors"
+            (click)="navigateToTaskForm()"
+        >
+            Add task
+        </button>
+    </div>
+
+    <div
+        class="flex flex-col lg:flex-row w-full h-full p-4 gap-4"
+        *ngIf="!loading && taskCards.length > 0"
+    >
+        <!-- Show empty state when no tasks -->
+
+        <!-- Left Column (Task Cards) -->
+        <!-- Scrollable Left Panel -->
+        <div
+            class="w-full lg:w-[294px] space-y-4 flex flex-col h-full px-4 sm:px-0"
+        >
+            <!-- Create Task Button -->
+            <button
+                class="w-full bg-ui-primary text-white py-2 rounded-lg text-sm font-semibold"
+                (click)="navigateToTaskForm()"
+            >
+                Create Task
+            </button>
+
+            <!-- Scrollable Card List -->
+            <div
+                class="overflow-y-auto flex-1 pr-1 custom-scroll max-h-[calc(100vh-150px)]"
+            >
+                <app-task-card
+                    [taskCards]="taskCards"
+                    [activeMenuId]="activeMenuId"
+                    [menuOptions]="menuOptions"
+                    [toggleMenu]="toggleMenu"
+                    [procedureId]="procedureId"
+                    (taskDeleted)="onTaskDeleted($event)"
+                ></app-task-card>
+            </div>
+        </div>
+
+        <!-- Right Column (Table or Empty State) -->
+        <!-- Responsive Wrapper -->
+        <div
+            class="w-full lg:w-[962px] flex flex-col items-center text-body-default px-4 sm:px-0"
+        >
+            <!-- Inner Container -->
+            <div
+                class="w-full max-w-[914px] bg-white rounded-lg shadow border border-ui-light p-4 space-y-4"
+            >
+                <!-- Show table content when tasks exist -->
+                <div *ngIf="taskCards.length > 0">
+                    <!-- Search + Team -->
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-center gap-4"
+                    >
+                        <!-- Search Input -->
+                        <div class="relative w-full sm:w-2/3">
+                            <input
+                                type="text"
+                                placeholder="Search"
+                                [(ngModel)]="searchText"
+                                class="w-full pl-10 pr-4 py-2 text-sm rounded-md bg-chip-user text-link-muted focus:outline-none"
+                            />
+                            <span
+                                class="absolute left-3 top-2.5 text-link-muted"
+                            >
+                                <svg
+                                    class="w-4 h-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                                    />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Table Container -->
+                    <div
+                        class="w-full overflow-x-auto border border-ui-light rounded-lg"
+                    >
+                        <table class="min-w-[700px] w-full text-sm">
+                            <thead
+                                class="text-left text-gray-500 border-b border-ui-light"
+                            >
+                                <tr>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        ID
+                                    </th>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        Report Title
+                                    </th>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        Submitted By
+                                    </th>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        Time
+                                    </th>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        Actions
+                                    </th>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        Subject
+                                    </th>
+                                    <th class="py-2 px-2 whitespace-nowrap">
+                                        Status
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    *ngFor="let row of filteredTaskRows"
+                                    class="border-b border-ui-light"
+                                >
+                                    <td class="py-2 px-2 text-body-default">
+                                        {{ row.id }}
+                                    </td>
+                                    <td class="py-2 px-2 text-body-default">
+                                        {{ row.title }}
+                                    </td>
+                                    <td
+                                        class="py-2 px-2 flex items-center gap-2 text-body-default"
+                                    >
+                                        <span
+                                            class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-medium text-body-default"
+                                        >
+                                            {{ row.submittedBy.initials }}
+                                        </span>
+                                        {{ row.submittedBy.name }}
+                                    </td>
+                                    <td class="py-2 px-2 text-body-default">
+                                        {{ row.time }}
+                                    </td>
+                                    <td class="py-2 px-2 text-body-default">
+                                        {{ row.actions }}
+                                    </td>
+                                    <td
+                                        class="py-2 px-2 text-ui-primary cursor-pointer"
+                                    >
+                                        {{ row.subject }}
+                                    </td>
+                                    <td class="py-2 px-2 text-body-default">
+                                        {{ row.status }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
